@@ -11,18 +11,18 @@ Findora is a small FastAPI service that extracts structured information (technol
 - Install deps: `uv sync`
 - Run the API (dev): `uv run uvicorn main:app --reload`
 - Lint/format: `uv run ruff check .` / `uv run ruff format .`
-- Tests: `uv run pytest` (single test: `uv run pytest path/to/test.py::test_name`). No tests exist yet; pytest is in the dev group.
+- Tests: `uv run pytest` (single test: `uv run pytest path/to/test.py::test_name`). The default run deselects `live` tests (real paid LLM calls). Tests use a fake extraction service via `app.dependency_overrides`; `tests/test_api_characterization.py` pins the public API contract (including an OpenAPI snapshot in `tests/snapshots/openapi.json`) and must not be edited to make a refactoring pass.
 - List models available to your API key: `uv run python list_gemini_models.py`
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `GEMINI_MODEL`. Both are read with `os.environ[...]` in `ExtractionService.__init__`, so the app fails at import time if either is missing.
+Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `GEMINI_MODEL`. Both are read with `os.environ[...]` in `ExtractionService.__init__` (which also calls `load_dotenv()`). The service is created lazily by the `get_extraction_service()` dependency on the first extraction request, so the app imports and `/health` works without them.
 
 ## Architecture
 
 Flat module layout, three layers:
 
-- `main.py` — FastAPI app. `ExtractionService` is instantiated once at module import. Endpoints: `GET /health` and `POST /api/v1/extractions`. `GoogleAPIError` from the provider is mapped to HTTP 503.
+- `main.py` — FastAPI app. `ExtractionService` is created lazily and cached by the `get_extraction_service()` FastAPI dependency. Endpoints: `GET /health` and `POST /api/v1/extractions`. `GoogleAPIError` from the provider is mapped to HTTP 503.
 - `extraction_service.py` — wraps `ChatGoogleGenerativeAI` with `.with_structured_output(ExtractionResponse)`, so the LLM returns a validated Pydantic object directly. The client is configured with `timeout=30` and `max_retries=0` (no automatic retries).
 - `schemas.py` — Pydantic models for the request and response. The `Field(description=...)` text on `ExtractionResponse` is part of the prompt sent to the model through structured output, so changing descriptions changes extraction behavior.
 

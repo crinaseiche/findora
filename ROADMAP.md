@@ -30,7 +30,7 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | Task | Title | Spec | Status |
 |---|---|---|---|
 | T01 | Planning scaffold and agentic development environment | [001](docs/tasks/001-planning-scaffold-and-agentic-environment.md) | done |
-| T02 | Characterization tests for existing behaviour | [002](docs/tasks/002-characterization-tests.md) | planned |
+| T02 | Characterization tests for existing behaviour | [002](docs/tasks/002-characterization-tests.md) | done |
 | T03 | `src/findora/` layout, settings and logging refactor | [003](docs/tasks/003-package-layout-settings-logging.md) | planned |
 | T04 | Continuous integration (GitHub Actions) | [004](docs/tasks/004-continuous-integration.md) | planned |
 | T05 | Docker and Docker Compose (app + PostgreSQL) | [005](docs/tasks/005-docker-compose.md) | planned |

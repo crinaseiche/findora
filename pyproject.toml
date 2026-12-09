@@ -13,6 +13,15 @@ dependencies = [
     "uvicorn>=0.54.0",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Live tests call real (paid) LLM APIs: deselected by default (ADR-0002).
+addopts = "-m 'not live'"
+markers = [
+    "live: calls a real, paid LLM API; requires -m live and FINDORA_ALLOW_PAID_CALLS=1",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

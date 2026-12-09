@@ -1,6 +1,6 @@
 # T02: Characterization tests for existing behaviour
 
-- **Status:** planned
+- **Status:** done
 - **Batch:** 1
 - **Related ADRs:** [0001](../adr/0001-two-stage-scope-invoices-first.md)
 
@@ -30,6 +30,8 @@ Write **characterization tests**: tests that pin down today's observable behavio
 | File | Change |
 |---|---|
 | `main.py` | Lazy, cached dependency `get_extraction_service()`; endpoint uses `Depends` |
+| `extraction_service.py` | `load_dotenv()` moved from import time into `ExtractionService.__init__` (needed for AC2, option a) |
+| `CLAUDE.md`, `ROADMAP.md`, `tests/snapshots/openapi.json` | Docs, status, contract snapshot |
 | `tests/__init__.py`, `tests/conftest.py`, `tests/test_api_characterization.py` | New |
 | `pyproject.toml` | `[tool.pytest.ini_options]`: `testpaths`, a `live` marker registered and deselected by default (`-m "not live"`), and `pythonpath` if it's needed for the flat layout |
 
@@ -66,3 +68,39 @@ Moving files (T03), new settings, logging changes, new error mappings.
 ## Escalation points
 
 Any change that would alter the API contract.
+
+## Implementation notes
+
+- **Baseline:** before any code change, the OpenAPI document was captured from the HEAD code (with dummy, non-secret env values) into `tests/snapshots/openapi.json`. `test_openapi_contract_is_unchanged` compares the full document, which proves AC4.
+- **Smallest change in `main.py`:** `get_extraction_service()` is `@lru_cache(maxsize=1)` and injected with `Annotated[ExtractionService, Depends(...)]`. Endpoint signatures and responses are unchanged.
+- **AC2, option (a):** `load_dotenv()` moved from module import into `ExtractionService.__init__`, so nothing loads `.env` at import time. `test_app_imports_without_llm_configuration` additionally imports the app in a fresh interpreter, from an empty temporary directory (no `.env` to find) and with the Gemini variables removed. The whole suite is also run with `env -u GEMINI_API_KEY -u GEMINI_MODEL`.
+- **Constructing `GoogleAPIError`:** it is `google.genai.errors.ServerError` underneath, so the test builds it with `(code, response_json)`.
+- **`httpx`** is already installed as a transitive dependency (0.28.1), so it wasn't declared.
+- **Pytest config:** `pythonpath = ["."]` is needed for the flat layout and will be removed in T03 once the package is installed. `live` is registered and deselected through `addopts`.
+- **Hand-off to T03 (review finding 2):** with lazy creation, a missing `GEMINI_API_KEY` or `GEMINI_MODEL` now surfaces as an unhandled `KeyError` (500) on the first extraction request, instead of an import-time crash. `lru_cache` does not cache exceptions, so each request retries. T03 already specifies mapping a missing configuration to `503 "AI provider is not configured."`.
+
+## Completion report
+
+- **Status:** done
+- **Changed files:**
+  - `main.py`, `extraction_service.py`, `pyproject.toml` (pytest config)
+  - `tests/__init__.py`, `tests/conftest.py`, `tests/test_api_characterization.py`, `tests/snapshots/openapi.json`
+  - `CLAUDE.md`, `ROADMAP.md`, this spec
+- **Key code paths:**
+  - `main.get_extraction_service()` uses `lru_cache` + `Depends`.
+  - `tests/conftest.client` uses `dependency_overrides` with `FakeExtractionService`.
+  - `test_openapi_contract_is_unchanged` compares the full OpenAPI document against the snapshot.
+  - `test_app_imports_without_llm_configuration` imports the app in a subprocess, from an empty directory, with no keys.
+- **Decisions:** AC2 uses option (a): no `.env` loading at import time. The OpenAPI snapshot is the contract oracle for later refactors.
+- **Quality gates:**
+  - ruff check ✔
+  - ruff format ✔
+  - pytest: 7 passed, 0 skipped (run with `GEMINI_API_KEY` and `GEMINI_MODEL` unset)
+- **Code review:** APPROVE, 2 minor findings.
+  - The file table was completed.
+  - The missing-config 500 was handed off to T03, as already specified there.
+- **QA:** OVERALL PASS, AC1–AC7 PASS. QA independently regenerated the OpenAPI document from HEAD and confirmed it matches the snapshot.
+- **Open issues / skipped checks:**
+  - The 503 response is not documented in OpenAPI. It wasn't at HEAD either, so this is not a contract change.
+  - **Process deviation:** while checking AC5, the QA agent ran `uv run pytest -m live`. It selected 0 tests, so no call was made and nothing was spent, but this breaks the QA prompt's rules. It was reported to the owner.
+- **Commit:** see `git log` (subject `T02: ...`).

@@ -5,11 +5,12 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 from schemas import ExtractionResponse
 
-load_dotenv()
-
 
 class ExtractionService:
     def __init__(self):
+        # Load .env when the service is created, not at import time, so that
+        # importing the app never depends on local secrets.
+        load_dotenv()
         self.llm = ChatGoogleGenerativeAI(
             model=os.environ["GEMINI_MODEL"],
             google_api_key=os.environ["GEMINI_API_KEY"],
