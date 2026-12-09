@@ -1,6 +1,6 @@
 # Findora Roadmap
 
-Findora is growing step by step into an **Agentic Document Intelligence Platform**, in two separate stages.
+Findora is growing step by step into an **AI-powered Document Intelligence Platform**, in two separate stages. [`docs/PRODUCT_VISION.md`](docs/PRODUCT_VISION.md) defines the product requirements (R1–R15) that the tasks below implement.
 
 | Stage | Scope | State |
 |---|---|---|
@@ -8,6 +8,7 @@ Findora is growing step by step into an **Agentic Document Intelligence Platform
 | **Stage 2: Agentic Business Assistant** | RAG, SQL tools, conversational agent, MCP | **Not active**: roadmap only, see [ADR-0001](docs/adr/0001-two-stage-scope-invoices-first.md) |
 
 Related documents:
+- Product requirements: [`docs/PRODUCT_VISION.md`](docs/PRODUCT_VISION.md)
 - Methodology: [ADR-0003: controlled agentic development](docs/adr/0003-controlled-agentic-development.md)
 - Task specifications: [`docs/tasks/`](docs/tasks/)
 - Decisions: [`docs/adr/`](docs/adr/)
@@ -23,7 +24,7 @@ Status values:
 
 ## Stage 1: Intelligent Invoice Extraction
 
-Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoices.
+Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoices. The customer is always the fictional Nordvale Distribution GmbH (Germany). The initial scenario is domestic invoices at 19% VAT.
 
 ### Batch 1: Foundation (T01–T06)
 
@@ -47,6 +48,11 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | planned |
 | T10 | Evaluation harness v0 and baseline (budget limits, pre-flight estimate) | planned |
 
+Scope notes from the product vision:
+- **T07:** every invoice has header, supplier, customer (Nordvale), bank details and line items, with one VAT rate (19%) and no discounts. The dataset also has **error-seeded variants**, each labelled with the validation issues it should trigger, so T17 can measure validation effectiveness (R14).
+- **T09:** the invoice schema covers the full R3 field set.
+- **T10:** reports field accuracy, **completeness**, latency and estimated cost. Validation effectiveness waits for T11 and is measured in T17.
+
 ### Batch 3: Validation, persistence and LangGraph workflow (T11–T13)
 
 | Task | Title | Status |
@@ -55,22 +61,36 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T12 | Persistence of extraction runs, invoices and validation issues | planned |
 | T13 | LangGraph workflow v1 and the upload endpoint | planned |
 
+Scope notes from the product vision:
+- **T11:** validation is a pure function, independent of the graph, so the review API can run it again. Every issue has a severity: `error` (critical, blocks approval) or `warning` (can be overridden with a reason). The rules include arithmetic, required fields, dates, the IBAN checksum, the VAT ID format, "the customer is Nordvale" and duplicate invoice numbers (R5, R6).
+- **T12:** stores the invoice status (`pending_review` → `approved` | `rejected`), the correction history and the review decisions (approval, rejection, warning overrides), each with reviewer, time and reason (R11).
+- **T13:** the workflow ends in `pending_review`. It never approves an invoice itself (R7).
+
 ### Batch 4: Functional MVP (T14–T17)
 
 | Task | Title | Status |
 |---|---|---|
 | T14 | Read API | planned |
-| T15 | Review and correction API (original extraction preserved) | planned |
-| T16 | Minimal review UI (Jinja2) | planned |
+| T15 | Review and correction API (original extraction preserved, revalidation, approve and reject) | planned |
+| T16 | Review UI (Jinja2): upload, review queue, PDF side by side with editable data | planned |
 | T17 | Graph-level evaluation, README and MVP documentation | planned |
+
+Scope notes from the product vision:
+- **T15:** every saved correction triggers revalidation (R9).
+  - Approval is blocked while `error` issues are open.
+  - Each open `warning` needs an override reason.
+  - Rejection needs a reason (R10).
+  - V1 has a single trusted local reviewer, identified by name, with no authentication.
+- **T16:** the PDF is shown in the browser's built-in viewer next to an editable form, and line items can be added and removed (R8). It uses plain JavaScript or HTMX, not a SPA framework. If the task turns out too large, it is split into a T16A.
+- **T17:** adds **validation effectiveness**, measured with the error-seeded invoices from T07, and timing per workflow step (R14).
 
 ### Batch 5: Incremental enhancements (T18–T30, to be prioritised later)
 
 | Task | Title | Status |
 |---|---|---|
 | T18 | Bounded retry with validation feedback | planned |
-| T19 | LangGraph checkpointing (PostgresSaver) | planned |
-| T20 | Human-in-the-loop with `interrupt()` and resume | planned |
+| T19 | LangGraph checkpointing (PostgresSaver), committed learning objective | planned |
+| T20 | Human-in-the-loop with `interrupt()` and resume: moves the MVP review gate into the graph (committed learning objective) | planned |
 | T21 | Cross-referencing against synthetic supplier master data | planned |
 | T22 | Additional invoice layouts, gold dataset v2 | planned |
 | T23 | Multi-page invoices: chunk, extract, merge | planned |
@@ -81,6 +101,14 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T28 | Text-field metrics (embedding similarity, LLM-as-judge) | planned |
 | T29 | DVC dataset versioning | planned |
 | T30 | External baselines (NuExtract, Azure Document Intelligence) | planned |
+| T31 | Discounts (line-level and invoice-level) | planned |
+| T32 | Multiple VAT rates on one invoice | planned |
+| T33 | Invoices in other languages | planned |
+| T34 | Invoices in other currencies | planned |
+
+**Complexity ladder** (agreed order, [product vision](docs/PRODUCT_VISION.md#complexity-ladder-after-v1)): layouts (T22) → discounts (T31) → multiple VAT rates (T32) → multi-page (T23) → scanned (T26) → languages (T33) → currencies (T34). Each step adds a new gold dataset version and an evaluation against the previous baseline.
+
+T19 and T20 are committed learning objectives. They stay on the roadmap even though the MVP does not need them.
 
 Each batch runs only after explicit approval. Every batch ends with a learning checkpoint.
 
@@ -96,6 +124,15 @@ Each batch runs only after explicit approval. Every batch ends with a learning c
 - **Metering:** each extraction records input and output tokens, model, latency and estimated cost.
 
 ---
+
+## Long-term vision (not approved)
+
+These are outside the MVP and need explicit approval before any work starts:
+- Email ingestion
+- ERP integration
+- Other document types (credit notes, delivery notes, purchase orders)
+- Dashboards and reporting
+- The AI business assistant with RAG (Stage 2, below)
 
 ## Stage 2: Agentic Business Assistant (not active)
 

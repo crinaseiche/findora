@@ -3,7 +3,7 @@
 [![CI](https://github.com/crinaseiche/findora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/crinaseiche/findora/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Findora is a FastAPI service that is being built into an **intelligent invoice extraction platform**. The planned pipeline is Upload → Read → Extract → Validate → Store → Review. It will be built with LangChain and LangGraph and measured with evaluations on synthetic invoices.
+Findora is being built into an **AI-powered Document Intelligence Platform** that turns unstructured business documents into validated, structured data. The first use case is supplier invoice processing for Nordvale Distribution GmbH, a fictional German distribution company. The planned pipeline is Upload → Read → Extract → Validate → Store → Review. A human reviews and approves or rejects every invoice. The pipeline will be built with LangChain and LangGraph and measured with evaluations on synthetic invoices. See the [product vision](docs/PRODUCT_VISION.md).
 
 It is a production-oriented AI engineering learning project. All data is public or synthetic.
 
@@ -13,7 +13,7 @@ It is a production-oriented AI engineering learning project. All data is public 
 |---|---|
 | **Done (Batch 1: foundation)** | Package layout and typed settings; characterization tests; CI; Docker Compose with PostgreSQL 17; SQLAlchemy 2.0 + Alembic database layer; a guarded agentic development harness |
 | **Next (Stage 1)** | Synthetic invoice dataset, PDF reading, LLM extraction, validation rules, a LangGraph workflow, a review UI and evaluations |
-| **Later (Stage 2, not approved)** | RAG, MCP and a conversational business assistant. These are roadmap only |
+| **Later (not approved)** | Email ingestion, ERP integration, more document types, dashboards and reporting, and a RAG business assistant (Stage 2). These are roadmap only |
 
 **Invoice extraction is not implemented yet.** Today the API offers a health check and a legacy free-text extraction endpoint. See [`ROADMAP.md`](ROADMAP.md) for batches and task status.
 
