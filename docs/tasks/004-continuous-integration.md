@@ -99,3 +99,8 @@ Deployment, Docker image publishing, coverage services, live LLM tests.
   - The remote CI run is pending owner approval to push `feature/batch-1-foundation`.
   - The action versions are confirmed only by `gh api` release lookups until the first run.
 - **Commit:** see `git log` (subject `T04: ...`).
+
+## Post-push fix (2026-12-09, after the owner authorised the push)
+- **The first remote run (48303456574) failed at job setup:** "Unable to resolve action `astral-sh/setup-uv@v10`, unable to find version `v10`".
+- **Cause:** T04 assumed a moving `v10` major tag. astral-sh's latest release is `v10.4.2`, but the newest major tag it publishes is `v7`. The version was never checked against the real tags. That was an implementer error, and only a real run could reveal it.
+- **Fix:** pinned the exact release, `astral-sh/setup-uv@v10.4.2`. The tag was verified through the GitHub API, along with the action's `python-version` and `enable-cache` inputs. `actions/checkout@v7` exists.

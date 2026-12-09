@@ -46,7 +46,8 @@ jobs:
           persist-credentials: false
 
       - name: Install uv and Python 3.14
-        uses: astral-sh/setup-uv@v10
+        # astral-sh publishes no moving major tag after v7: pin the exact release.
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
           enable-cache: true
