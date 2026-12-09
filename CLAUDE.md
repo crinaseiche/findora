@@ -16,6 +16,10 @@ Findora is a FastAPI service that is growing into an invoice extraction platform
   - Tests replace dependencies through `app.dependency_overrides`, using fake services or fake LangChain runnables.
   - `tests/test_api_characterization.py` pins the public API contract, including an OpenAPI snapshot in `tests/snapshots/openapi.json`. Its assertions must not be edited to make a refactoring pass.
 - List the models available to your API key: `uv run python scripts/list_gemini_models.py`
+- **CI** (`.github/workflows/ci.yml`) runs on every push and PR, using Python 3.14 and `uv sync --frozen`.
+  - Steps: `ruff check`, `ruff format --check`, `pytest -rs`.
+  - The workflow gets no secrets, and `FINDORA_ALLOW_PAID_CALLS=0` is set.
+  - To reproduce it locally, run the same commands.
 
 ## Configuration
 

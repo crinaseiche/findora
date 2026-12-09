@@ -1,0 +1,47 @@
+# Quality gates for every push and pull request (T04).
+# No secrets and no LLM API keys: the default test suite uses fakes, and paid
+# LLM calls are explicitly disabled (ADR-0002).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gates:
+    name: Lint, format and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FINDORA_ALLOW_PAID_CALLS: "0"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # No later step needs git credentials; don't leave the token in .git/config.
+          persist-credentials: false
+
+      - name: Install uv and Python 3.14
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Tests (default suite, no live LLM calls)
+        run: uv run pytest -rs
