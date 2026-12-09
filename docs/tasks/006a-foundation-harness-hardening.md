@@ -229,3 +229,9 @@ The approach is defence in depth: prompts plus technical controls plus a detecti
   - A fresh Claude Code session check (`/hooks`) is still for the owner to do at the end.
   - The isolated volumes `findora-verify_*` were kept. Removing them needs owner approval.
   - The guards match text, so the limits in ADR-0003 apply.
+
+## Post-push CI fixes
+- **Run 48303456574:** failed at setup (`setup-uv@v10` does not exist). Fixed in T04's spec and commit.
+- **Run 48303591121:** `ruff check` failed with `EXE001` (shebang but not executable) on the 5 hook scripts.
+  - Ruff disables its executable-bit checks on WSL, so the local gates could not see it. GitHub's Linux runner did.
+  - **Fix:** mode `100755` for the shebang hook scripts. Every other tracked `*.py` with a shebang was checked; there are none.
