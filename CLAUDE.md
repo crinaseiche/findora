@@ -21,12 +21,20 @@ Findora is a FastAPI service that is growing into an invoice extraction platform
   - The workflow gets no secrets, and `FINDORA_ALLOW_PAID_CALLS=0` is set.
   - To reproduce it locally, run the same commands.
 
+- **Docker** (see ADR-0005):
+  - `docker compose up -d` starts PostgreSQL 17 and the API (`http://127.0.0.1:8000`).
+  - `docker compose run --rm test` runs the full test suite in the `dev` image against PostgreSQL. It never receives `.env`.
+  - `docker compose down` stops the stack. **Never** run `down -v` without approval, because it deletes data.
+  - The app container reads `${FINDORA_ENV_FILE:-.env}`. Verification runs by agents use `FINDORA_ENV_FILE=.env.example` and `--env-file .env.example`, so Compose never reads real secrets.
+  - `docker compose config` prints resolved environment values, including the contents of the app's env file. Only ever run it as `FINDORA_ENV_FILE=.env.example docker compose --env-file .env.example config --quiet`. **Both** settings are required, and `--quiet` should be used whenever possible.
+
 ## Configuration
 
 Copy `.env.example` to `.env`.
 
 - **How settings are read:** `findora.config.Settings` (pydantic-settings) reads environment variables and `.env`. Settings are created lazily through `get_settings()`, never at import time.
 - **Variables:** `GEMINI_API_KEY` (a `SecretStr`), `GEMINI_MODEL` and `LOG_LEVEL`.
+- **Compose and database variables:** `POSTGRES_*`, `POSTGRES_HOST_PORT`, `APP_HOST_PORT`, `DATABASE_URL` and `FINDORA_TEST_DATABASE_URL`/`FINDORA_REQUIRE_DB_TESTS` are documented in `.env.example`. Compose uses them now; `Settings` reads the database ones from T06 (it ignores unknown variables).
 - **Without them:** the app starts, and `POST /api/v1/extractions` answers `503 "AI provider is not configured."`.
 
 ## Architecture

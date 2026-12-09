@@ -8,7 +8,7 @@ An ADR records a significant decision: its context, the decision itself, the alt
 | [0002](0002-llm-provider-and-cost-policy.md) | LLM provider selection and API cost policy | Accepted (model IDs pending, T09) |
 | [0003](0003-controlled-agentic-development.md) | Controlled agentic development methodology | Accepted |
 | [0004](0004-src-package-layout.md) | `src/findora/` package layout, typed settings and domain errors | Accepted |
+| [0005](0005-postgresql.md) | PostgreSQL as the relational database, run with Docker Compose | Accepted |
 
 Planned:
-- 0005 relational database (T05)
 - 0006 PDF parser (T08)

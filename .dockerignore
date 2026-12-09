@@ -1,0 +1,20 @@
+# Secrets never enter the build context (and so never an image layer).
+.env
+.env.*
+!.env.example
+
+# Local environments, caches and tooling
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+.github/
+.claude/
+.idea/
+.vscode/
+
+# Not needed inside the image
+docs/
+scripts/
+*.md

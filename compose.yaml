@@ -1,0 +1,67 @@
+# Local development environment (T05).
+#   docker compose up -d            -> PostgreSQL + API on http://127.0.0.1:8000
+#   docker compose run --rm test    -> full test suite against PostgreSQL
+# Credentials below are DEVELOPMENT-ONLY defaults; override them in .env.
+name: findora
+
+x-db-credentials: &db-credentials
+  POSTGRES_USER: ${POSTGRES_USER:-findora}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-findora_dev_only}
+  POSTGRES_DB: ${POSTGRES_DB:-findora}
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      <<: *db-credentials
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the separate test database on first initialisation.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      # Check over TCP: during first-time init the temporary server listens only
+      # on the Unix socket, so this stays unhealthy until init scripts are done.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      target: runtime
+    env_file:
+      # Real keys live in .env (never committed). FINDORA_ENV_FILE lets
+      # verification runs use .env.example instead, without reading secrets.
+      - path: ${FINDORA_ENV_FILE:-.env}
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-findora}:${POSTGRES_PASSWORD:-findora_dev_only}@db:5432/${POSTGRES_DB:-findora}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8000}:8000"
+    volumes:
+      - documents:/data/documents
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: dev
+    # No .env here: tests never receive real API keys (ADR-0002).
+    environment:
+      FINDORA_TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-findora}:${POSTGRES_PASSWORD:-findora_dev_only}@db:5432/findora_test
+      FINDORA_REQUIRE_DB_TESTS: "1"
+      FINDORA_ALLOW_PAID_CALLS: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  documents:
