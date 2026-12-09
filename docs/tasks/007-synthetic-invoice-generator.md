@@ -200,5 +200,5 @@ Validation rule implementation (T11). Other layouts, discounts, multiple VAT rat
 - **QA: PASS** on AC1–AC8, and the fingerprint was unchanged. QA checked AC1 from files, because its tools can't build images. The implementer checked the runtime image (see above). The review part of AC8 is confirmed by the resolutions above.
 - **Open issues and skipped checks:**
   - **Remote CI** has not run yet.
-  - **Leftover volume:** the isolated verification project left a volume, `findora-t07_pgdata`. Deleting it with `down -v` needs owner approval.
+  - ~~Leftover volume~~ **Resolved 2026-12-10:** with the owner's approval, `findora-t07_pgdata` was removed with `docker volume rm`. The development volumes `findora_pgdata` and `findora_documents` were checked before and after and are unchanged.
   - **Faker `de_DE` addresses** sometimes use Austrian-style house numbers such as `99/40`. That is acceptable for synthetic data.

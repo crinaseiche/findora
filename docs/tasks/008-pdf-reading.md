@@ -146,5 +146,5 @@ OCR and scanned PDFs (T26). Multi-page invoices (T23). The upload endpoint and f
   3. **`--limit 0`:** it now means zero documents (`is not None`).
 - **QA: PASS** on AC1–AC6, and the fingerprint was unchanged. QA re-ran the full comparison, and every count matches the ADR. The review part of AC6 is confirmed by the resolutions above.
 - **Open issues:**
-  - **Owner decision:** keep pdfplumber, with pdfminer.six and pypdfium2, as dev-only dependencies for re-running the ADR-0006 comparison, or remove them and drop the comparison script and its test.
+  - ~~Owner decision on pdfplumber~~ **Resolved 2026-12-10:** the owner approved keeping pdfplumber as a dev-only dependency, so the benchmarks stay reproducible.
   - **Remote CI** has not run yet.
