@@ -8,11 +8,12 @@ Findora is a FastAPI service that is growing into an invoice extraction platform
 
 ## Project Goals and Scope
 
-Findora is a production-oriented AI engineering learning project, focused on document intelligence, structured extraction, agentic workflows and AI evaluation.
+Findora is a production-oriented AI engineering learning project, focused on document intelligence, structured extraction, agentic workflows and AI evaluation. `docs/PRODUCT_VISION.md` defines the product vision and the V1 requirements (R1–R15).
 
 - **Current scope (Stage 1, active):** intelligent invoice extraction. The pipeline is Upload → Read → Extract → Validate → Store → Review, plus evaluation, built with LangChain and LangGraph.
-  - Invoices v1 are single-page, English, EUR and digitally generated (synthetic).
-- **Future capabilities (Stage 2, not approved):** RAG over business documents, a vector store, an MCP server, and the conversational business assistant. These are roadmap only. Do not implement them, or add their dependencies, without explicit approval (ADR-0001).
+  - Invoices v1 are single-page, English, EUR and digitally generated (synthetic). The customer is the fictional Nordvale Distribution GmbH (Germany, 19% VAT).
+  - Every invoice needs human review. `error` issues block approval, a `warning` can be overridden with a reason, and a rejection needs a reason.
+- **Future capabilities (not approved):** email ingestion, ERP integration, other document types, dashboards and reporting, and Stage 2 (RAG over business documents, a vector store, an MCP server, the conversational business assistant). These are roadmap only. Do not implement them, or add their dependencies, without explicit approval (ADR-0001).
 
 ## Commands
 
@@ -107,6 +108,7 @@ Copy `.env.example` to `.env`.
 
 - **Scope:** Only Stage 1 (invoice extraction) is active. Stage 2 requires explicit approval. See `ROADMAP.md` and `docs/adr/0001-*`.
 - **Project context:**
+  - `docs/PRODUCT_VISION.md` — product vision and requirements.
   - `ROADMAP.md` — batches, tasks and status.
   - `docs/tasks/NNN-*.md` — task specifications and acceptance criteria.
   - `docs/adr/` — architectural decisions.
