@@ -247,6 +247,14 @@ def check_words(words: list[str]) -> str | None:
             for w in rest
         ):
             return None
+        if subcommand == "remote":
+            # Listing remotes only. `-v` is an option of `git remote` itself, so
+            # skip it before looking at the sub-subcommand (T06B QA: `git remote
+            # -v add …` must stay denied).
+            remote_args = [w for w in rest if w not in {"-v", "--verbose"}]
+            if not remote_args or remote_args[0] in {"get-url", "show"}:
+                return None
+            return f"`git remote {remote_args[0]}` changes the repository configuration"
         if subcommand == "stash" and rest[:1] in (["list"], ["show"]):
             return None
         if subcommand == "config" and any(w in {"--get", "--list", "-l"} for w in rest):

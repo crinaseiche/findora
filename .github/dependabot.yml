@@ -1,0 +1,10 @@
+# Keep CI actions current (T06B). Python dependencies are deliberately not
+# included: uv updates are planned tasks, not automated PRs (CLAUDE.md).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"

@@ -1,11 +1,15 @@
-# Quality gates for every push and pull request (T04).
+# Quality gates for pull requests, pushes to main and manual runs (T04, T06B).
 # No secrets and no LLM API keys: the default test suite uses fakes, and paid
 # LLM calls are explicitly disabled (ADR-0002).
 name: CI
 
+# Pull requests are the gate to main (T06B); pushes to main and manual runs
+# re-check the result. Feature-branch pushes without a PR are not built twice.
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -63,3 +67,62 @@ jobs:
 
       - name: Tests (default suite, no live LLM calls)
         run: uv run pytest -rs
+
+  # Builds the images and checks the Compose stack end to end (T06B):
+  # runtime + dev images, migrations, /health against PostgreSQL, and the full
+  # suite inside the dev image with database tests required.
+  docker:
+    name: Docker build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FINDORA_ALLOW_PAID_CALLS: "0"
+      # Never a real env file: the app container reads the committed example,
+      # which holds no secrets (CLAUDE.md, ADR-0005).
+      FINDORA_ENV_FILE: .env.example
+      COMPOSE: docker compose --env-file .env.example --profile test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build runtime and dev images
+        run: $COMPOSE build
+
+      - name: Start database, migrations and API
+        run: $COMPOSE up -d db migrate app
+
+      - name: Wait for /health to report the database as ok
+        run: |
+          for attempt in $(seq 1 60); do
+            body="$(curl -fsS --max-time 5 http://127.0.0.1:8000/health || true)"
+            if echo "$body" | grep -q '"database":"ok"'; then
+              echo "$body"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::/health did not report database ok: ${body:-no response}"
+          exit 1
+
+      - name: Check migrations were applied
+        run: |
+          exit_code="$($COMPOSE ps -a --format '{{.ExitCode}}' migrate)"
+          echo "migrate exit code: $exit_code"
+          test "$exit_code" = "0"
+          version="$($COMPOSE exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "select version_num from alembic_version"')"
+          echo "alembic version: ${version:-<none>}"
+          test -n "$version"
+
+      - name: Test suite in the dev image (database tests required)
+        run: $COMPOSE run --rm test pytest -rs
+
+      - name: Show container logs
+        if: failure()
+        run: $COMPOSE logs --no-color
+
+      - name: Tear down
+        # Ephemeral runner: removing its volumes deletes no development data.
+        if: always()
+        run: $COMPOSE down -v

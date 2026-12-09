@@ -25,8 +25,9 @@ Findora is a production-oriented AI engineering learning project, focused on doc
   - `tests/test_api_characterization.py` pins the public API contract, including an OpenAPI snapshot in `tests/snapshots/openapi.json`. Its assertions must not be edited to make a refactoring pass.
   - `tests/hooks/` covers the Claude Code guard hooks.
 - List the models available to your API key: `uv run python scripts/list_gemini_models.py`
-- **CI** (`.github/workflows/ci.yml`) runs on every push and PR, using Python 3.14, `uv sync --frozen` and a PostgreSQL 17 service.
-  - Steps: `ruff check`, `ruff format --check`, `pytest -rs`.
+- **CI** (`.github/workflows/ci.yml`) runs on pull requests, on pushes to `main` and on manual dispatch. A branch push without an open PR is not built. It has two jobs, which are also the required checks:
+  - `Lint, format and tests`: Python 3.14, `uv sync --frozen`, `ruff check`, `ruff format --check` and `pytest -rs` against a PostgreSQL 17 service.
+  - `Docker build and smoke test`: builds the images, runs `compose up` (db, migrate, app), checks `/health` reports the database as `ok`, and runs the suite in the dev image.
   - The workflow gets no secrets, and `FINDORA_ALLOW_PAID_CALLS=0` is set.
   - To reproduce it locally, run the same commands.
 - **Database migrations (Alembic):** configured in `pyproject.toml` (`[tool.alembic]`); the migrations live in `src/findora/persistence/migrations/`.
@@ -119,6 +120,7 @@ Copy `.env.example` to `.env`.
 - Work on the approved batch branch.
 - When authorized, create one local commit per verified task, including its task ID.
 - Stage files explicitly by path.
+- Changes reach `main` only through a pull request (template in `.github/`) with both CI jobs green. The owner reviews and merges; Claude never merges.
 - Never push, merge, force-push, rewrite history or delete branches without explicit approval.
 
 ## Autonomy and Escalation
