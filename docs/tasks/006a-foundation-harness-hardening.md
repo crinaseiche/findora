@@ -1,6 +1,6 @@
 # T06A: Foundation and harness hardening
 
-- **Status:** done-pending-push (remote CI pending; push authorised by the owner)
+- **Status:** done (remote CI verified: run 48328102747)
 - **Batch:** 1 (follow-up, approved by the owner on 2026-12-09)
 - **Related ADRs:** ADR-0002 (cost policy), ADR-0003 (controlled agentic development), ADR-0005 (PostgreSQL/Docker)
 
@@ -235,3 +235,9 @@ The approach is defence in depth: prompts plus technical controls plus a detecti
 - **Run 48303591121:** `ruff check` failed with `EXE001` (shebang but not executable) on the 5 hook scripts.
   - Ruff disables its executable-bit checks on WSL, so the local gates could not see it. GitHub's Linux runner did.
   - **Fix:** mode `100755` for the shebang hook scripts. Every other tracked `*.py` with a shebang was checked; there are none.
+
+## Remote CI verification (2026-12-09)
+- **GitHub Actions run 48328102747** on commit `0818b65` (branch `feature/batch-1-foundation`): **success**.
+  - ruff check ✔, ruff format --check ✔
+  - `pytest -rs`: **388 passed, 0 skipped**, including all 7 `tests/db` tests, against the `postgres:17` service with `FINDORA_REQUIRE_DB_TESTS=1`.
+- **Earlier failed runs:** 48303456574 (`setup-uv@v10` does not exist) and 48303591121 (ruff `EXE001` on the hook scripts). Both were fixed; see the T04 and T06A specs.

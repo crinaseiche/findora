@@ -32,10 +32,10 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T01 | Planning scaffold and agentic development environment | [001](docs/tasks/001-planning-scaffold-and-agentic-environment.md) | done |
 | T02 | Characterization tests for existing behaviour | [002](docs/tasks/002-characterization-tests.md) | done |
 | T03 | `src/findora/` layout, settings and logging refactor | [003](docs/tasks/003-package-layout-settings-logging.md) | done |
-| T04 | Continuous integration (GitHub Actions) | [004](docs/tasks/004-continuous-integration.md) | done-pending-push |
+| T04 | Continuous integration (GitHub Actions) | [004](docs/tasks/004-continuous-integration.md) | done |
 | T05 | Docker and Docker Compose (app + PostgreSQL) | [005](docs/tasks/005-docker-compose.md) | done |
-| T06 | Database layer: SQLAlchemy 2.0 and Alembic | [006](docs/tasks/006-database-layer.md) | done-pending-push |
-| T06A | Foundation and harness hardening | [006a](docs/tasks/006a-foundation-harness-hardening.md) | done-pending-push |
+| T06 | Database layer: SQLAlchemy 2.0 and Alembic | [006](docs/tasks/006-database-layer.md) | done |
+| T06A | Foundation and harness hardening | [006a](docs/tasks/006a-foundation-harness-hardening.md) | done |
 
 ### Batch 2: Invoice extraction and baseline evaluation (T07–T10)
 

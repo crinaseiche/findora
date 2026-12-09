@@ -1,6 +1,6 @@
 # T06: Database layer (SQLAlchemy 2.0 and Alembic)
 
-- **Status:** done-pending-push (remote CI run pending push approval)
+- **Status:** done (remote CI verified: run 48328102747)
 - **Batch:** 1
 - **Related ADRs:** [0005](../adr/0005-postgresql.md)
 
@@ -180,3 +180,9 @@ Tables for extraction runs, invoices, issues and corrections (T12). File storage
   - The remote CI run is pending push approval.
   - The Docker/PostgreSQL evidence was produced by the implementer, because the QA agent cannot reach the Docker socket.
   - The `migrate` service ran against an existing volume that was already at head, so a first-time "Running upgrade" log line was not captured. The migration test does prove upgrade from base, against the test database.
+
+## Remote CI verification (2026-12-09)
+- **GitHub Actions run 48328102747** on commit `0818b65` (branch `feature/batch-1-foundation`): **success**.
+  - ruff check ✔, ruff format --check ✔
+  - `pytest -rs`: **388 passed, 0 skipped**, including all 7 `tests/db` tests, against the `postgres:17` service with `FINDORA_REQUIRE_DB_TESTS=1`.
+- **Earlier failed runs:** 48303456574 (`setup-uv@v10` does not exist) and 48303591121 (ruff `EXE001` on the hook scripts). Both were fixed; see the T04 and T06A specs.

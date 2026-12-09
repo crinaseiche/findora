@@ -1,6 +1,6 @@
 # T04: Continuous integration (GitHub Actions)
 
-- **Status:** done-pending-push
+- **Status:** done (remote CI verified: run 48328102747)
 - **Batch:** 1
 - **Related ADRs:** [0002](../adr/0002-llm-provider-and-cost-policy.md), [0003](../adr/0003-controlled-agentic-development.md)
 
@@ -104,3 +104,9 @@ Deployment, Docker image publishing, coverage services, live LLM tests.
 - **The first remote run (48303456574) failed at job setup:** "Unable to resolve action `astral-sh/setup-uv@v10`, unable to find version `v10`".
 - **Cause:** T04 assumed a moving `v10` major tag. astral-sh's latest release is `v10.4.2`, but the newest major tag it publishes is `v7`. The version was never checked against the real tags. That was an implementer error, and only a real run could reveal it.
 - **Fix:** pinned the exact release, `astral-sh/setup-uv@v10.4.2`. The tag was verified through the GitHub API, along with the action's `python-version` and `enable-cache` inputs. `actions/checkout@v7` exists.
+
+## Remote CI verification (2026-12-09)
+- **GitHub Actions run 48328102747** on commit `0818b65` (branch `feature/batch-1-foundation`): **success**.
+  - ruff check ✔, ruff format --check ✔
+  - `pytest -rs`: **388 passed, 0 skipped**, including all 7 `tests/db` tests, against the `postgres:17` service with `FINDORA_REQUIRE_DB_TESTS=1`.
+- **Earlier failed runs:** 48303456574 (`setup-uv@v10` does not exist) and 48303591121 (ruff `EXE001` on the hook scripts). Both were fixed; see the T04 and T06A specs.
