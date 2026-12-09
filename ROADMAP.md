@@ -41,12 +41,14 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 
 ### Batch 2: Invoice extraction and baseline evaluation (T07–T10)
 
-| Task | Title | Status |
-|---|---|---|
-| T07 | Synthetic invoice generator v1 (Faker + ReportLab) and gold dataset v1 | planned |
-| T08 | PDF reading: pdfplumber compared with pypdf (ADR-0006) | planned |
-| T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | planned |
-| T10 | Evaluation harness v0 and baseline (budget limits, pre-flight estimate) | planned |
+Approved on 2026-12-09 for T07 and T08. The owner reviews the results before T09, and model selection and API configuration (Anthropic first) are decided together.
+
+| Task | Title | Spec | Status |
+|---|---|---|---|
+| T07 | Synthetic invoice generator v1 (Faker + ReportLab) and gold dataset v1 | [007](docs/tasks/007-synthetic-invoice-generator.md) | planned |
+| T08 | PDF reading: pdfplumber compared with pypdf (ADR-0006) | [008](docs/tasks/008-pdf-reading.md) | planned |
+| T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | [009](docs/tasks/009-invoice-extractor.md) | planned |
+| T10 | Evaluation harness v0 and baseline (budget limits, pre-flight estimate) | [010](docs/tasks/010-evaluation-harness.md) | planned |
 
 Scope notes from the product vision:
 - **T07:** every invoice has header, supplier, customer (Nordvale), bank details and line items, with one VAT rate (19%) and no discounts. The dataset also has **error-seeded variants**, each labelled with the validation issues it should trigger, so T17 can measure validation effectiveness (R14).
@@ -62,7 +64,7 @@ Scope notes from the product vision:
 | T13 | LangGraph workflow v1 and the upload endpoint | planned |
 
 Scope notes from the product vision:
-- **T11:** validation is a pure function, independent of the graph, so the review API can run it again. Every issue has a severity: `error` (critical, blocks approval) or `warning` (can be overridden with a reason). The rules include arithmetic, required fields, dates, the IBAN checksum, the VAT ID format, "the customer is Nordvale" and duplicate invoice numbers (R5, R6).
+- **T11:** validation is a pure function, independent of the graph, so the review API can run it again. Every issue has a severity: `error` (critical, blocks approval) or `warning` (can be overridden with a reason). The rules include arithmetic, required fields, dates, the IBAN checksum, the VAT ID format, "the customer is Nordvale", confirmed duplicates (`error`) and potential duplicates (`warning`) (R5, R6).
 - **T12:** stores the invoice status (`pending_review` → `approved` | `rejected`), the correction history and the review decisions (approval, rejection, warning overrides), each with reviewer, time and reason (R11).
 - **T13:** the workflow ends in `pending_review`. It never approves an invoice itself (R7).
 
