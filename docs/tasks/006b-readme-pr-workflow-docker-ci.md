@@ -1,6 +1,6 @@
 # T06B: README, pull request workflow and Docker CI
 
-- **Status:** done-pending-push (remote CI on the PR; ruleset awaiting owner approval)
+- **Status:** done
 - **Batch:** 1 (follow-up, approved by the owner on 2026-12-09)
 - **Related ADRs:** ADR-0003 (controlled agentic development), ADR-0005 (PostgreSQL/Docker)
 
@@ -132,7 +132,18 @@ Owner decisions (2026-12-09): MIT license, merge commits only, show the ruleset 
 - **QA round 2: PASS** (40 bypass variants probed, none allowed). The fingerprint was unchanged.
 
 ## Completion report
-- **Status:** done-pending-push. Remote CI and the PR (AC5, AC7) and the owner-approved ruleset (AC6) follow the commit.
+- **Status:** done. Every acceptance criterion is verified, including the remote ones:
+  - **AC5:** PR #1, run 48335509310. Both jobs passed.
+    - *Lint, format and tests:* 44 s.
+    - *Docker build and smoke test:* 1 min 2 s. Images built, migrate exit 0, `alembic version: 0001`, `/health` returned `{"status":"ok","database":"ok"}`, and 389 passed, 9 skipped in the dev image (the git-only tests).
+    - GitHub also validated `dependabot.yml`.
+  - **AC6:** the owner approved the ruleset on 2026-12-09, with no bypass.
+    - Ruleset `29139234` ("main: pull requests with green CI", active, on the default branch, `bypass_actors=[]`).
+    - Its rules: deletion, non_fast_forward, pull_request (0 approvals, `allowed_merge_methods=["merge"]`) and required_status_checks (both job names, app 15368).
+    - The effective rules were read back through `GET /rules/branches/main`.
+    - Repository settings: merge commits only, `delete_branch_on_merge=true`.
+    - GitHub added the default `require_extra_approval_for_unattributed_changes: true` on its own; we did not set it.
+  - **AC7:** PR #1 is open and ready for review, and not merged. Its description follows the template.
 - **Changed files:**
   - New: `README.md`, `LICENSE`, `.github/pull_request_template.md`, `.github/dependabot.yml`.
   - Modified:
