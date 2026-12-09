@@ -46,7 +46,7 @@ Approved on 2026-12-09 for T07 and T08. The owner reviews the results before T09
 | Task | Title | Spec | Status |
 |---|---|---|---|
 | T07 | Synthetic invoice generator v1 (Faker + ReportLab) and gold dataset v1 | [007](docs/tasks/007-synthetic-invoice-generator.md) | done-pending-push |
-| T08 | PDF reading: pdfplumber compared with pypdf (ADR-0006) | [008](docs/tasks/008-pdf-reading.md) | planned |
+| T08 | PDF reading: pdfplumber compared with pypdf (ADR-0006) | [008](docs/tasks/008-pdf-reading.md) | done-pending-push |
 | T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | [009](docs/tasks/009-invoice-extractor.md) | planned |
 | T10 | Evaluation harness v0 and baseline (budget limits, pre-flight estimate) | [010](docs/tasks/010-evaluation-harness.md) | planned |
 

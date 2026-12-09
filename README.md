@@ -92,6 +92,8 @@ The code uses a `src/` layout. The package is `findora`.
 - **`api/`:** routers, dependencies and error mapping. It is the HTTP layer only.
 - **`config.py`:** typed settings, created lazily.
 - **`text_extraction/`:** the legacy LangChain structured-output feature. The model is injected, so tests use fakes.
+- **`invoices/`:** the invoice data model, the validation rule catalogue and identifier checks.
+- **`reading/`:** PDF to text (pypdf layout mode). Unsupported files are rejected before any LLM call.
 - **`persistence/`:** SQLAlchemy models, repositories and Alembic migrations. It is the only code that talks SQL.
 
 Design decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md):
@@ -103,6 +105,7 @@ Design decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md):
 | [0003](docs/adr/0003-controlled-agentic-development.md) | Controlled agentic development |
 | [0004](docs/adr/0004-src-package-layout.md) | `src/` package layout |
 | [0005](docs/adr/0005-postgresql.md) | PostgreSQL with Docker Compose |
+| [0006](docs/adr/0006-pdf-reader.md) | pypdf (layout mode) as the PDF reader |
 
 ## How this project is developed
 

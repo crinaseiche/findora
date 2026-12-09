@@ -93,6 +93,11 @@ Copy `.env.example` to `.env`.
   - `rules.py`: rule IDs, severities, required fields, the expected VAT rate and the ±0.01 tolerance. The rules themselves come in T11.
   - `identifiers.py`: IBAN mod-97 and German VAT ID check digits.
   - `company.py`: `NORDVALE`, the fictional customer.
+- **`findora/reading/`:** the Read step (ADR-0006).
+  - `read_pdf(bytes) -> ReadDocument`: the text, page count, reader name and version, and elapsed time.
+  - It uses pypdf in layout mode, with the alignment spaces squeezed to two-space column gaps.
+  - It raises `NotAPdfError`, `EncryptedPdfError`, `TooManyPagesError` (more than 1 page) or `NoTextLayerError` before any LLM call.
+  - `scripts/compare_pdf_readers.py` re-runs the comparison; pdfplumber is dev-only.
 - **`datasets/invoices/v1/`:** 20 clean and 12 error-seeded invoices (PDF and gold JSON), plus `manifest.json` with hashes and the `smoke`, `clean` and `seeded` splits.
 - **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 
