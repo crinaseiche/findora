@@ -27,8 +27,12 @@ Arguments: a task ID such as `T03`. The spec lives at `docs/tasks/0NN-*.md`.
 
    Plus any task-specific checks from the spec, such as Docker commands or migrations.
 7. **Code review.** Delegate to the `code-reviewer` subagent, passing *only* the task ID and the spec path. Do not pass your own reasoning, so the review stays independent.
+   - **Fingerprint the work tree** around every delegation to `code-reviewer` or `qa-verifier`. This is a detective control (ADR-0003):
+     - Before: `python3 .claude/hooks/worktree_fingerprint.py > $TMPDIR/fp.txt`.
+     - After: `python3 .claude/hooks/worktree_fingerprint.py --check "$(cat $TMPDIR/fp.txt)"`.
+   - A change means the agent modified the repository. Reject its result, inspect the change with `git diff`, and report it to the owner.
 8. **Fix the confirmed findings.** Re-run the gates. If you disagree with a finding, write down why in the implementation notes and don't change the code for it.
-9. **QA.** Delegate to the `qa-verifier` subagent, again passing only the task ID and the spec path.
+9. **QA.** Delegate to the `qa-verifier` subagent, again passing only the task ID and the spec path. Use the same fingerprint check as in step 7.
 10. **Resolve any FAILs**, then re-run the gates, the review if the code changed substantially, and QA.
 11. **Docs and status.** Update CLAUDE.md, ADRs, README and ROADMAP where the task changed facts. Set the status to `done`, or to `done-pending-push` if only remote verification is missing.
 12. **Completion report.** Fill in the spec's *Completion report*: changed files, key code paths, decisions, gate results, review findings and how they were resolved, QA table, open issues and skipped checks.

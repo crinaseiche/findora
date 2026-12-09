@@ -58,16 +58,42 @@ The reusable skill `.claude/skills/execute-task/SKILL.md` defines the loop:
 - git commits, pushes, merges or history rewrites not explicitly authorised for the current batch
 
 ### Guardrails
-- **`PreToolUse` hook** (`.claude/hooks/guard_paid_calls.py`):
-  - **Asks for confirmation** before Bash commands that could make paid LLM calls: `FINDORA_ALLOW_PAID_CALLS`, a pytest `-m live` selection, or `evals.run`.
-  - It complements permission rules, which only match command prefixes.
-- **`PostToolUse` hook** (`.claude/hooks/format_python.py`):
-  - Runs `ruff format` on edited Python files.
-  - Lint autofixes are **not** applied automatically, so that they stay visible.
-- **Permission rules** in `.claude/settings.json`:
-  - allow routine read-only and quality-gate commands
-  - ask for git history and destructive operations
-  - deny reading `.env`.
+
+These layers were revised in T06A. Each line notes whether it is preventive or detective and what verified it.
+
+| Layer | What it does | Decision |
+|---|---|---|
+| `guard_paid_calls.py` (PreToolUse, project) | Paid-call triggers: a pytest `-m` expression selecting `live`; `FINDORA_ALLOW_PAID_CALLS` assigned a value other than 0/false/empty; `evals.run`; HTTP requests to `/api/v1/extractions` | **deny** in subagents, **ask** in the main session |
+| `guard_secrets.py` (PreToolUse, project) | Real `.env*` files; `docker compose config` without both `FINDORA_ENV_FILE=.env.example` and `--env-file .env.example`; container environment dumps (`docker inspect`, `env`/`printenv` via `exec`/`run`, `/proc/*/environ`) | **deny** (environment dumps: ask in main, deny in subagents) |
+| `guard_readonly_agent.py` (PreToolUse, in the `code-reviewer`/`qa-verifier` frontmatter) | File mutations outside `$TMPDIR`/`/tmp`; redirects outside `$TMPDIR`/`/tmp`/`/dev/null`; `sed -i`; Python file writes; mutating git, uv/pip and Docker commands | **deny** |
+| `tools`/`disallowedTools` in agent frontmatter | The agents get Read, Grep, Glob and Bash only. Edit, Write and NotebookEdit are explicitly disallowed | tool not available |
+| `worktree_fingerprint.py` (in the `execute-task` skill) | Fingerprints HEAD, refs, status and changed-file contents before and after each review or QA delegation | detective: the result is rejected |
+| Permission rules (`.claude/settings.json`) | `allow` routine read-only and gate commands; `ask` for git history and destructive operations; `deny` reading `.env` and destructive git. A deny rule always wins over a hook's allow | per rule |
+| Sandbox (`.claude/settings.local.json`) | OS-level filesystem and network limits. It blocks reading `./.env` and writing `.claude/settings.json`, `agents/`, `skills/` and `hooks/` | per session, not per agent |
+| `format_python.py` (PostToolUse) | Runs `ruff format` on edited Python files. Lint autofixes are not applied | not a control |
+
+**Verified runtime behaviour (T06A, 2026-12-09, Claude Code 2.1.340):**
+- **Hooks reload mid-session.** Project hooks fired in the main session and in subagents minutes after `settings.json` changed, as the transcripts show. A newly registered hook denied a command in the same session.
+- **Subagent hooks.** Agent-frontmatter hooks were active for newly started subagents. PreToolUse payloads inside subagents carry `agent_id`/`agent_type`.
+- **Live probes.**
+  - In subagents: `touch` and `sed -i` in the repo, a repo redirect, `-m live`, `FINDORA_ALLOW_PAID_CALLS=1` and `docker compose config` were all denied, while read-only commands ran. The work-tree fingerprint was unchanged afterwards.
+  - In the main session: `docker compose config` was denied.
+- **`ask` is not enforcement.** The session runs in auto mode. A hook `ask` goes to the human permission prompt, and a human can approve it without knowing which agent is asking. That is how the QA agent's `pytest -m live` ran during T02 (0 tests selected, so no cost).
+- **A per-agent `permissionMode` is ignored** when the parent session runs in auto, acceptEdits or bypassPermissions mode (Claude Code docs). The agents therefore do not rely on it.
+
+**Limits of command-based guardrails.** The PreToolUse guards read the Bash command *as text*. They are a backstop, not a guarantee:
+- **Hidden behaviour.**
+  - A guard cannot see inside scripts or programs: `uv run python script.py`, a Makefile target, or a test that reads `.env` itself.
+  - It cannot follow variable indirection, `base64 -d | sh`, or files created earlier and executed later.
+- **Interpreters.** Any interpreter can write files or open sockets in ways no pattern recognises. Only common Python write calls are detected.
+- **False positives.** Text that merely *mentions* a trigger can be blocked: documentation heredocs containing `pytest -m live`, or any mention of `.env`. In the main session these are asks or denies to work around (use the Edit tool). In subagents they are denies, which is acceptable for read-only roles.
+- **Other tools.** The Read tool is governed by permission rules and the sandbox, not by these hooks. `Read(./.env)` is denied in `settings.json`.
+- **Fingerprint context.** Inside the sandbox, placeholder device files appear as untracked files in the repository root. Take the before and after fingerprints in the same context (both sandboxed), or the check reports a false change.
+- **Sandbox scope.** The sandbox allows writes to the whole repository for every agent. Per-agent filesystem limits are not available, which is why the fingerprint check exists.
+- **What actually stops a paid call:**
+  - **Today:** no live tests exist yet. The pytest default `addopts = "-m 'not live'"` deselects them, and CI and agents never receive API keys. The guards are the final backstop; they also flag `-o addopts=` overrides.
+  - **Not yet implemented:** the code-level gate in which live tests *also* require `FINDORA_ALLOW_PAID_CALLS=1` (for example, a conftest skip). It is due with the first live test (T09), as ADR-0002 requires.
+
 - **Versioning:**
   - Shared agent configuration (`.claude/settings.json`, `agents/`, `skills/`, `hooks/`) is versioned.
   - Personal and runtime files (`.claude/settings.local.json` and others) are gitignored.
@@ -85,4 +111,4 @@ The reusable skill `.claude/skills/execute-task/SKILL.md` defines the loop:
 
 - Every task needs a specification with testable acceptance criteria before execution.
 - Review and QA quality depends on the agent prompts, which are versioned and can be improved over time.
-- Hooks require `python3` and `uv` on the developer machine.
+- Hooks require `python3` (>= 3.10; a portability test parses them with 3.10 grammar) and `uv` on the developer machine. A hook that cannot run fails *open* (a non-blocking hook error), so the portability test matters. Their regression tests (`tests/hooks/`) run in the default suite, in CI and in the Docker dev image.

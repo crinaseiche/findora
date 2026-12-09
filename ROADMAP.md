@@ -35,6 +35,7 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T04 | Continuous integration (GitHub Actions) | [004](docs/tasks/004-continuous-integration.md) | done-pending-push |
 | T05 | Docker and Docker Compose (app + PostgreSQL) | [005](docs/tasks/005-docker-compose.md) | done |
 | T06 | Database layer: SQLAlchemy 2.0 and Alembic | [006](docs/tasks/006-database-layer.md) | done-pending-push |
+| T06A | Foundation and harness hardening | [006a](docs/tasks/006a-foundation-harness-hardening.md) | done-pending-push |
 
 ### Batch 2: Invoice extraction and baseline evaluation (T07–T10)
 

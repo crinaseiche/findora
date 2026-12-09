@@ -1,34 +1,50 @@
 #!/usr/bin/env python3
-"""Claude Code PreToolUse hook: require human confirmation for paid LLM calls.
+"""Claude Code PreToolUse hook: guard against real, paid LLM API calls.
 
-Reads the hook payload (JSON) from stdin. If a Bash command could trigger real,
-paid LLM API calls, it prints a PreToolUse decision of "ask" so a human must
-confirm. Otherwise it prints nothing and the normal permission rules apply.
+If a Bash command could trigger paid LLM calls:
+- inside a subagent (review/QA agents): **deny**. Read-only agents never have a
+  legitimate reason to make paid calls, and an "ask" would hand the decision
+  to a human who may not know which agent is asking (see T06A).
+- in the main session: **ask**, so the owner can explicitly approve a live run
+  under ADR-0002.
+Otherwise it prints nothing and the normal permission rules apply.
 
-See ADR-0002 (cost policy) and ADR-0003 (agentic development).
-Standard library only.
+Standard library only. See ADR-0002 and ADR-0003.
 """
 
 from __future__ import annotations
 
-import json
 import re
 import sys
+from pathlib import Path
 
-PAID_CALL_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (
-        re.compile(r"FINDORA_ALLOW_PAID_CALLS"),
-        "sets or references FINDORA_ALLOW_PAID_CALLS",
-    ),
-    (
-        re.compile(r"\bevals\.run\b|\bevals/run\.py\b"),
-        "runs the evaluation harness",
-    ),
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from _hooklib import bash_command, emit, is_subagent, read_payload
+
+SAFE_FLAG_VALUES = {"", "0", "false", "no", "off"}
+
+# FINDORA_ALLOW_PAID_CALLS assigned a value: shell `X=1`, `export X=1`,
+# docker `-e X=1`, YAML `X: "1"`, Python `os.environ["X"] = "1"`,
+# `monkeypatch.setenv("X", "1")`. A bare mention (grep, docs) is not a call.
+PAID_FLAG_ASSIGNMENT = re.compile(
+    r"FINDORA_ALLOW_PAID_CALLS['\"]?\]?\s*(?:[:=]|,)\s*(['\"]?)([^'\"\s;&|)]*)\1"
+)
+EVALS_RUN = re.compile(r"\bevals\.run\b|\bevals/run\.py\b")
+# Real HTTP requests to the LLM-backed legacy endpoint.
+EXTRACTIONS_REQUEST = re.compile(
+    r"\b(?:curl|wget|http|https|xh|httpie)\b[^\n]*?/api/v1/extractions"
+    r"|\b(?:requests|httpx)\.post\([^\n]*?/api/v1/extractions"
+    r"|\burlopen\([^\n]*?/api/v1/extractions"
 )
 
 # A pytest marker expression: `-m live`, `-m 'a and live'`, `-m="live"`,
-# including inside `PYTEST_ADDOPTS="-m live"`.
-MARKER_EXPRESSION = re.compile(r"(?:^|[\s\"'=])-m\s*=?\s*(\"[^\"]*\"|'[^']*'|\S+)")
+# `--markexpr live`, including inside `PYTEST_ADDOPTS="-m live"`.
+MARKER_EXPRESSION = re.compile(
+    r"(?:^|[\s\"'=])(?:-m|--markexpr)\s*=?\s*(\"[^\"]*\"|'[^']*'|\S+)"
+)
+# `-o addopts=...` / `--override-ini=addopts=...` drops the default deselection.
+ADDOPTS_OVERRIDE = re.compile(r"(?:-o|--override-ini)[\s=]*['\"]?addopts\s*=")
 # `live` as a marker name that is not directly negated with `not`.
 SELECTS_LIVE = re.compile(r"(?<![\w-])(?<!not )live(?![\w-])")
 
@@ -44,44 +60,55 @@ def selects_live_tests(command: str) -> bool:
     return False
 
 
+def enables_paid_calls(command: str) -> bool:
+    for match in PAID_FLAG_ASSIGNMENT.finditer(command):
+        if match.group(2).lower() not in SAFE_FLAG_VALUES:
+            return True
+    return bool(
+        re.search(r"\bexport\s+FINDORA_ALLOW_PAID_CALLS\s*(?:$|[;&|\n])", command)
+    )
+
+
 def find_paid_call_reason(command: str) -> str | None:
     """Return why a command may make paid LLM calls, or None if it looks safe."""
-    for pattern, reason in PAID_CALL_PATTERNS:
-        if pattern.search(command):
-            return reason
+    if enables_paid_calls(command):
+        return "enables FINDORA_ALLOW_PAID_CALLS"
+    if EVALS_RUN.search(command):
+        return "runs the evaluation harness"
     if selects_live_tests(command):
         return "selects pytest 'live' tests"
+    if "pytest" in command.lower() and ADDOPTS_OVERRIDE.search(command):
+        return (
+            "overrides pytest addopts, removing the default `-m 'not live'` deselection"
+        )
+    if EXTRACTIONS_REQUEST.search(command):
+        return "sends a request to the LLM-backed /api/v1/extractions endpoint"
     return None
 
 
 def main() -> int:
-    try:
-        payload = json.load(sys.stdin)
-    except json.JSONDecodeError:
+    payload = read_payload()
+    if payload is None:
         return 0  # Not our concern; let normal permissions decide.
-
-    if not isinstance(payload, dict) or payload.get("tool_name") != "Bash":
+    command = bash_command(payload)
+    if command is None:
         return 0
-
-    tool_input = payload.get("tool_input")
-    if not isinstance(tool_input, dict):
-        return 0
-    command = str(tool_input.get("command", ""))
     reason = find_paid_call_reason(command)
     if reason is None:
         return 0
-
-    decision = {
-        "hookSpecificOutput": {
-            "hookEventName": "PreToolUse",
-            "permissionDecision": "ask",
-            "permissionDecisionReason": (
-                f"Findora cost policy (ADR-0002): this command {reason} and may "
-                "make real, paid LLM API calls. Explicit human approval required."
-            ),
-        }
-    }
-    print(json.dumps(decision))
+    if is_subagent(payload):
+        emit(
+            "deny",
+            f"Findora cost policy (ADR-0002, T06A): this command {reason}. "
+            "Subagents may never make paid LLM calls. Use the default test "
+            "selection (`uv run pytest`) instead.",
+        )
+    else:
+        emit(
+            "ask",
+            f"Findora cost policy (ADR-0002): this command {reason} and may "
+            "make real, paid LLM API calls. Explicit human approval required.",
+        )
     return 0
 
 

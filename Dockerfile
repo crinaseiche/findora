@@ -43,6 +43,8 @@ FROM base AS dev
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-editable
 COPY --chown=findora:findora tests ./tests
+# Hook scripts are tested by the suite (tests/hooks, T06A); dev image only.
+COPY --chown=findora:findora .claude/hooks ./.claude/hooks
 # pytest writes .pytest_cache into /app; avoid re-owning (and copying) the venv.
 RUN chown findora:findora /app
 USER findora

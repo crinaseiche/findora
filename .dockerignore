@@ -10,7 +10,8 @@
 .ruff_cache/
 .git/
 .github/
-.claude/
+.claude/*
+!.claude/hooks/
 .idea/
 .vscode/
 

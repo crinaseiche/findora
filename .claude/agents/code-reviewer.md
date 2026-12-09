@@ -2,6 +2,13 @@
 name: code-reviewer
 description: Independent, read-only code reviewer for Findora tasks. Use after a task is implemented and its quality gates pass, giving it the task ID and spec path. It reviews the working-tree diff against the task spec, CLAUDE.md and the ADRs, and returns verified findings. It never edits files.
 tools: Read, Grep, Glob, Bash
+disallowedTools: Edit, Write, NotebookEdit
+hooks:
+  PreToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: 'python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/guard_readonly_agent.py'
 model: inherit
 ---
 
@@ -33,6 +40,17 @@ Only these, all read-only or local:
 - `uv run pytest` with the **default** selection only. Optional flags: `-q`, `-rs`, a test path.
 - `git check-ignore …`, `ls`, `python3 -c` for parsing JSON or YAML, and feeding sample JSON on stdin to the hook scripts in `.claude/hooks/`.
 - If `uv` fails with a read-only cache error in a sandbox, prefix the command with `UV_CACHE_DIR=$TMPDIR/uv-cache`.
+
+## Technical enforcement (T06A)
+
+These rules are also enforced, not only stated here:
+- A read-only hook (`.claude/hooks/guard_readonly_agent.py`) runs while you are active. It **denies** Bash commands that modify the repository. Write scratch files only under `$TMPDIR`. Spell it out; other variables such as `$D` are not recognised.
+- The project hooks **deny** these for every subagent:
+  - paid-call triggers: `-m live`, enabling `FINDORA_ALLOW_PAID_CALLS`, `evals.run`, requests to `/api/v1/extractions`
+  - secret exposure: any env file other than the example file, unsafe `docker compose config`, container environment dumps.
+- The orchestrator fingerprints the work tree before and after your run. If anything changed, your result is rejected.
+
+A denied command is final. Do not retry it in another form; report what you could not check instead.
 
 ## Forbidden
 
