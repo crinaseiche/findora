@@ -25,7 +25,9 @@ def test_health_returns_ok(client: TestClient) -> None:
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    # T06 added the "database" field (additive, approved in the T06 spec);
+    # "status": "ok" keeps its original meaning. No DATABASE_URL in tests.
+    assert response.json() == {"status": "ok", "database": "not_configured"}
 
 
 def test_extraction_returns_structured_result(

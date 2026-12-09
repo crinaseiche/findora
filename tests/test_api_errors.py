@@ -60,4 +60,4 @@ def test_health_works_without_provider_configuration(bare_client: TestClient) ->
     response = bare_client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "ok", "database": "not_configured"}

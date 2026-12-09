@@ -29,6 +29,21 @@ class Settings(BaseSettings):
 
     log_level: LogLevel = "INFO"
 
+    # PostgreSQL, e.g. postgresql+psycopg://user:pass@host:5432/findora.
+    # Optional: without it the app starts and /health reports "not_configured".
+    # SecretStr because the URL contains the password.
+    database_url: SecretStr | None = None
+
+    @field_validator("gemini_api_key", "gemini_model", "database_url", mode="before")
+    @classmethod
+    def _empty_means_not_configured(cls, value: object) -> object:
+        """`DATABASE_URL=` (empty) in .env means "not configured", not ""."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        if isinstance(value, SecretStr) and not value.get_secret_value().strip():
+            return None
+        return value
+
     @field_validator("log_level", mode="before")
     @classmethod
     def _normalise_log_level(cls, value: object) -> object:

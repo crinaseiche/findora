@@ -17,7 +17,7 @@ from findora.main import app
 from findora.text_extraction.errors import ProviderUnavailableError
 from findora.text_extraction.schemas import ExtractionResponse
 
-SETTINGS_ENV_VARS = ("GEMINI_API_KEY", "GEMINI_MODEL", "LOG_LEVEL")
+SETTINGS_ENV_VARS = ("GEMINI_API_KEY", "GEMINI_MODEL", "LOG_LEVEL", "DATABASE_URL")
 
 
 @pytest.fixture(autouse=True)

@@ -34,7 +34,7 @@ Invoice scope v1: single-page, English, EUR, digitally generated synthetic invoi
 | T03 | `src/findora/` layout, settings and logging refactor | [003](docs/tasks/003-package-layout-settings-logging.md) | done |
 | T04 | Continuous integration (GitHub Actions) | [004](docs/tasks/004-continuous-integration.md) | done-pending-push |
 | T05 | Docker and Docker Compose (app + PostgreSQL) | [005](docs/tasks/005-docker-compose.md) | done |
-| T06 | Database layer: SQLAlchemy 2.0 and Alembic | [006](docs/tasks/006-database-layer.md) | planned |
+| T06 | Database layer: SQLAlchemy 2.0 and Alembic | [006](docs/tasks/006-database-layer.md) | done-pending-push |
 
 ### Batch 2: Invoice extraction and baseline evaluation (T07–T10)
 

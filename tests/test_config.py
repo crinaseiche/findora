@@ -52,3 +52,14 @@ def test_log_level_is_case_insensitive(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LOG_LEVEL", "debug")
 
     assert Settings(_env_file=None).log_level == "DEBUG"
+
+
+@pytest.mark.parametrize("name", ["GEMINI_API_KEY", "GEMINI_MODEL", "DATABASE_URL"])
+def test_empty_optional_values_mean_not_configured(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    monkeypatch.setenv(name, "  ")
+
+    settings = Settings(_env_file=None)
+
+    assert getattr(settings, name.lower()) is None

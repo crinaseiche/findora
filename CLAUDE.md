@@ -21,6 +21,14 @@ Findora is a FastAPI service that is growing into an invoice extraction platform
   - The workflow gets no secrets, and `FINDORA_ALLOW_PAID_CALLS=0` is set.
   - To reproduce it locally, run the same commands.
 
+- **Database migrations (Alembic):** configured in `pyproject.toml` (`[tool.alembic]`); the migrations live in `src/findora/persistence/migrations/`.
+  - Apply: `uv run alembic -c pyproject.toml upgrade head` (needs `DATABASE_URL`).
+  - Create a new one: `uv run alembic -c pyproject.toml revision -m "..."`. Write or review migrations by hand; autogenerate output is only a draft.
+  - In Docker, the one-shot `migrate` service runs `upgrade head` before `app` starts.
+- **Database tests:** they live in `tests/db/` and need `FINDORA_TEST_DATABASE_URL`. The database name must end with `_test` or start with `test_`.
+  - When the URL is missing, they skip with a reason.
+  - With `FINDORA_REQUIRE_DB_TESTS=1` (CI, the Docker `test` service), they fail instead of skipping.
+  - Each test runs inside a transaction that is rolled back.
 - **Docker** (see ADR-0005):
   - `docker compose up -d` starts PostgreSQL 17 and the API (`http://127.0.0.1:8000`).
   - `docker compose run --rm test` runs the full test suite in the `dev` image against PostgreSQL. It never receives `.env`.
@@ -33,8 +41,8 @@ Findora is a FastAPI service that is growing into an invoice extraction platform
 Copy `.env.example` to `.env`.
 
 - **How settings are read:** `findora.config.Settings` (pydantic-settings) reads environment variables and `.env`. Settings are created lazily through `get_settings()`, never at import time.
-- **Variables:** `GEMINI_API_KEY` (a `SecretStr`), `GEMINI_MODEL` and `LOG_LEVEL`.
-- **Compose and database variables:** `POSTGRES_*`, `POSTGRES_HOST_PORT`, `APP_HOST_PORT`, `DATABASE_URL` and `FINDORA_TEST_DATABASE_URL`/`FINDORA_REQUIRE_DB_TESTS` are documented in `.env.example`. Compose uses them now; `Settings` reads the database ones from T06 (it ignores unknown variables).
+- **Variables:** `GEMINI_API_KEY` (a `SecretStr`), `GEMINI_MODEL`, `LOG_LEVEL` and `DATABASE_URL` (a `SecretStr`, optional).
+- **Compose and database variables:** `POSTGRES_*`, `POSTGRES_HOST_PORT`, `APP_HOST_PORT`, `DATABASE_URL` and `FINDORA_TEST_DATABASE_URL`/`FINDORA_REQUIRE_DB_TESTS` are documented in `.env.example`. Compose uses them. Of these, only `DATABASE_URL` goes through `Settings`. The test variables are read by `tests/db/conftest.py`. `Settings` ignores unknown variables and treats empty optional values (for example `DATABASE_URL=`) as not configured.
 - **Without them:** the app starts, and `POST /api/v1/extractions` answers `503 "AI provider is not configured."`.
 
 ## Architecture
@@ -54,6 +62,15 @@ Copy `.env.example` to `.env`.
   - `service.py`: `ExtractionService` receives a structured-output runnable through its constructor, so a fake can be injected in tests. `build_gemini_extraction_service()` wraps `ChatGoogleGenerativeAI(timeout=30, max_retries=0).with_structured_output(ExtractionResponse)`. The service translates `GoogleAPIError` into domain errors.
   - `schemas.py`: the request and response models. The `Field(description=...)` text on `ExtractionResponse` is part of the prompt, so changing a description changes extraction behaviour.
   - `errors.py`: the domain errors.
+- **`findora/persistence/`:** the only code that talks SQL.
+  - `models.py`: SQLAlchemy 2.0 typed models (`Document`), with constraint naming conventions.
+  - `db.py`: a cached engine per URL, plus these FastAPI dependencies:
+    - `get_engine`
+    - `get_session` (one session per request)
+    - `get_database_status`
+  - `repositories.py`: `DocumentRepository`. It flushes; committing is the caller's decision.
+  - `migrations/`: Alembic.
+- **`GET /health`** returns `{"status": "ok", "database": "ok" | "unavailable" | "not_configured"}`. The `database` field is additive (T06), and the OpenAPI document is unchanged.
 - **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 
 ## Project Goals

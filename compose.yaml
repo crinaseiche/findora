@@ -29,6 +29,18 @@ services:
       retries: 12
       start_period: 10s
 
+  # One-shot: apply database migrations, then exit (app waits for success).
+  migrate:
+    build:
+      context: .
+      target: runtime
+    command: ["alembic", "-c", "pyproject.toml", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-findora}:${POSTGRES_PASSWORD:-findora_dev_only}@db:5432/${POSTGRES_DB:-findora}
+    depends_on:
+      db:
+        condition: service_healthy
+
   app:
     build:
       context: .
@@ -43,6 +55,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:${APP_HOST_PORT:-8000}:8000"
     volumes:
