@@ -1,0 +1,69 @@
+{
+  "document_id": "0008",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "SGX-2026-00269",
+    "issue_date": "2026-05-01",
+    "delivery_date": "2026-04-24",
+    "due_date": "2026-05-31",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Sorgatz GbR",
+      "street": "Schachtplatz 5/1",
+      "postal_code": "68599",
+      "city": "Cuxhaven",
+      "country_code": "DE",
+      "vat_id": "DE860189559"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE27990303036847766477",
+      "bic": "MUSSDEM1XXX",
+      "bank_name": "Musterbank Süd AG"
+    },
+    "line_items": [
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "1",
+        "unit_price": "8.57",
+        "vat_rate": "19",
+        "net_amount": "8.57"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "5",
+        "unit_price": "7.83",
+        "vat_rate": "19",
+        "net_amount": "39.15"
+      },
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "5",
+        "unit_price": "2.99",
+        "vat_rate": "19",
+        "net_amount": "14.95"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "25",
+        "unit_price": "39.10",
+        "vat_rate": "19",
+        "net_amount": "977.50"
+      }
+    ],
+    "net_total": "1040.17",
+    "vat_total": "197.63",
+    "gross_total": "1237.80"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

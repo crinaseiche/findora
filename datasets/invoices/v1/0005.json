@@ -1,0 +1,55 @@
+{
+  "document_id": "0005",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "SAX-2026-00202",
+    "issue_date": "2026-03-08",
+    "delivery_date": "2026-03-07",
+    "due_date": "2026-03-22",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Staude AG",
+      "street": "Täschering 29-27",
+      "postal_code": "71049",
+      "city": "Güstrow",
+      "country_code": "DE",
+      "vat_id": "DE919093781"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE73990404047633139480",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Forklift battery service",
+        "quantity": "12",
+        "unit_price": "307.41",
+        "vat_rate": "19",
+        "net_amount": "3688.92"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "12",
+        "unit_price": "6.19",
+        "vat_rate": "19",
+        "net_amount": "74.28"
+      }
+    ],
+    "net_total": "3763.20",
+    "vat_total": "715.01",
+    "gross_total": "4478.21"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

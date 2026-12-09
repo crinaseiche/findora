@@ -1,0 +1,62 @@
+{
+  "document_id": "0011",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "MEA-2026-00315",
+    "issue_date": "2026-01-19",
+    "delivery_date": "2026-01-17",
+    "due_date": "2026-02-02",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Mühle Eberhardt AG",
+      "street": "Naserstraße 2/3",
+      "postal_code": "54728",
+      "city": "Forst",
+      "country_code": "DE",
+      "vat_id": "DE523667121"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE53990404046658142303",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "50",
+        "unit_price": "11.99",
+        "vat_rate": "19",
+        "net_amount": "599.50"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "25",
+        "unit_price": "7.85",
+        "vat_rate": "19",
+        "net_amount": "196.25"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "50",
+        "unit_price": "147.41",
+        "vat_rate": "19",
+        "net_amount": "7370.50"
+      }
+    ],
+    "net_total": "8166.25",
+    "vat_total": "1551.59",
+    "gross_total": "9717.84"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

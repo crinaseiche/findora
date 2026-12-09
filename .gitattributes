@@ -1,0 +1,3 @@
+# Gold dataset files are compared byte-for-byte with their manifest hashes and
+# with fresh generator output (T07): never convert their line endings.
+datasets/** -text

@@ -1,0 +1,97 @@
+{
+  "document_id": "0016",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "HGS-2026-00407",
+    "issue_date": "2026-09-22",
+    "delivery_date": "2026-09-20",
+    "due_date": "2026-10-22",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Hering Girschner Stiftung & Co. KG",
+      "street": "Christiane-Jacob-Weg 55-27",
+      "postal_code": "86252",
+      "city": "Lüdinghausen",
+      "country_code": "DE",
+      "vat_id": "DE381948213"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE21990202021599435267",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "3",
+        "unit_price": "16.53",
+        "vat_rate": "19",
+        "net_amount": "49.59"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "2",
+        "unit_price": "408.56",
+        "vat_rate": "19",
+        "net_amount": "817.12"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "12",
+        "unit_price": "37.94",
+        "vat_rate": "19",
+        "net_amount": "455.28"
+      },
+      {
+        "description": "Shipping labels A6 (1000)",
+        "quantity": "2",
+        "unit_price": "29.85",
+        "vat_rate": "19",
+        "net_amount": "59.70"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "10",
+        "unit_price": "15.49",
+        "vat_rate": "19",
+        "net_amount": "154.90"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "4",
+        "unit_price": "199.68",
+        "vat_rate": "19",
+        "net_amount": "798.72"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "5",
+        "unit_price": "190.09",
+        "vat_rate": "19",
+        "net_amount": "950.45"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "3",
+        "unit_price": "6.74",
+        "vat_rate": "19",
+        "net_amount": "20.22"
+      }
+    ],
+    "net_total": "3305.98",
+    "vat_total": "628.14",
+    "gross_total": "3934.12"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

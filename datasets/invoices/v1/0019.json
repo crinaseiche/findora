@@ -1,0 +1,76 @@
+{
+  "document_id": "0019",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "GGC-2026-00464",
+    "issue_date": "2026-06-23",
+    "delivery_date": "2026-06-17",
+    "due_date": "2026-07-07",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Geisel GmbH & Co. KG",
+      "street": "Etzlerallee 9-5",
+      "postal_code": "56321",
+      "city": "Duderstadt",
+      "country_code": "DE",
+      "vat_id": "DE975749117"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE08990404041469118510",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "2",
+        "unit_price": "13.43",
+        "vat_rate": "19",
+        "net_amount": "26.86"
+      },
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "5",
+        "unit_price": "1.10",
+        "vat_rate": "19",
+        "net_amount": "5.50"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "3",
+        "unit_price": "238.61",
+        "vat_rate": "19",
+        "net_amount": "715.83"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "3",
+        "unit_price": "418.36",
+        "vat_rate": "19",
+        "net_amount": "1255.08"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "50",
+        "unit_price": "132.37",
+        "vat_rate": "19",
+        "net_amount": "6618.50"
+      }
+    ],
+    "net_total": "8621.77",
+    "vat_total": "1638.14",
+    "gross_total": "10259.91"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

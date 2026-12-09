@@ -1,0 +1,97 @@
+{
+  "document_id": "0015",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "RSA-2026-00378",
+    "issue_date": "2026-03-18",
+    "delivery_date": "2026-03-15",
+    "due_date": "2026-04-17",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Römer Stoll AG & Co. KGaA",
+      "street": "Pero-Dietz-Weg 19",
+      "postal_code": "78657",
+      "city": "Karlsruhe",
+      "country_code": "DE",
+      "vat_id": "DE199603084"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE16990202025538829718",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "2",
+        "unit_price": "20.47",
+        "vat_rate": "19",
+        "net_amount": "40.94"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "1",
+        "unit_price": "35.17",
+        "vat_rate": "19",
+        "net_amount": "35.17"
+      },
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "4",
+        "unit_price": "1.70",
+        "vat_rate": "19",
+        "net_amount": "6.80"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "1",
+        "unit_price": "10.00",
+        "vat_rate": "19",
+        "net_amount": "10.00"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "20",
+        "unit_price": "21.26",
+        "vat_rate": "19",
+        "net_amount": "425.20"
+      },
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "20",
+        "unit_price": "2.14",
+        "vat_rate": "19",
+        "net_amount": "42.80"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "2",
+        "unit_price": "295.24",
+        "vat_rate": "19",
+        "net_amount": "590.48"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "6",
+        "unit_price": "8.17",
+        "vat_rate": "19",
+        "net_amount": "49.02"
+      }
+    ],
+    "net_total": "1200.41",
+    "vat_total": "228.08",
+    "gross_total": "1428.49"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

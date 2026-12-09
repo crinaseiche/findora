@@ -1,0 +1,76 @@
+{
+  "document_id": "0006",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "KXX-2026-00209",
+    "issue_date": "2026-06-29",
+    "delivery_date": "2026-06-28",
+    "due_date": "2026-07-29",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Krause",
+      "street": "Theda-Misicher-Ring 891",
+      "postal_code": "34236",
+      "city": "Nordhausen",
+      "country_code": "DE",
+      "vat_id": "DE897543239"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE90990101016762098351",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "1",
+        "unit_price": "5.10",
+        "vat_rate": "19",
+        "net_amount": "5.10"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "20",
+        "unit_price": "268.53",
+        "vat_rate": "19",
+        "net_amount": "5370.60"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "3",
+        "unit_price": "53.26",
+        "vat_rate": "19",
+        "net_amount": "159.78"
+      },
+      {
+        "description": "Barcode label roll 100x50",
+        "quantity": "20",
+        "unit_price": "6.27",
+        "vat_rate": "19",
+        "net_amount": "125.40"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "20",
+        "unit_price": "14.10",
+        "vat_rate": "19",
+        "net_amount": "282.00"
+      }
+    ],
+    "net_total": "5942.88",
+    "vat_total": "1129.15",
+    "gross_total": "7072.03"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

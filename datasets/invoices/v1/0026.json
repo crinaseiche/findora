@@ -1,0 +1,60 @@
+{
+  "document_id": "0026",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "HGS-2026-00647",
+    "issue_date": "2026-02-20",
+    "delivery_date": "2026-02-20",
+    "due_date": "2026-02-15",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Hering Girschner Stiftung & Co. KG",
+      "street": "Christiane-Jacob-Weg 55-27",
+      "postal_code": "86252",
+      "city": "Lüdinghausen",
+      "country_code": "DE",
+      "vat_id": "DE381948213"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE21990202021599435267",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "2",
+        "unit_price": "16.94",
+        "vat_rate": "19",
+        "net_amount": "33.88"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "10",
+        "unit_price": "342.28",
+        "vat_rate": "19",
+        "net_amount": "3422.80"
+      }
+    ],
+    "net_total": "3456.68",
+    "vat_total": "656.77",
+    "gross_total": "4113.45"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "due_date_before_issue_date",
+      "field": "due_date"
+    }
+  ],
+  "duplicate_of": null
+}

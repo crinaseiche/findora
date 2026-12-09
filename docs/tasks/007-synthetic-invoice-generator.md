@@ -1,6 +1,6 @@
 # T07: Synthetic invoice generator v1 and gold dataset v1
 
-- **Status:** planned
+- **Status:** done-pending-push
 - **Batch:** 2
 - **Related ADRs:** [0001](../adr/0001-two-stage-scope-invoices-first.md), [0002](../adr/0002-llm-provider-and-cost-policy.md)
 - **Product requirements:** [R1, R3, R5, R6, R13, R14](../PRODUCT_VISION.md)
@@ -92,6 +92,8 @@ PDFs are about 5 KB each, so committing them is cheaper than a dataset tool. DVC
 | `datasets/invoices/v1/` | New: 32 PDFs, 32 gold files and the manifest |
 | `tests/invoices/`, `tests/test_invoice_generator.py` | New |
 | `README.md`, `CLAUDE.md` | How to regenerate the dataset |
+| `.gitattributes` | *(Added after review)* `datasets/** -text`, so Git never changes line endings in hashed dataset files |
+| `Dockerfile`, `.dockerignore` | *(Added during implementation)* The dev image copies `scripts/` and `datasets/`, so the containerised suite in CI runs the new tests. The runtime image is unchanged |
 
 ## New concepts
 
@@ -132,4 +134,71 @@ Validation rule implementation (T11). Other layouts, discounts, multiple VAT rat
 
 ## Implementation notes
 
+**Plan, then what was built:**
+- **Dependencies:** `uv add --group dev faker reportlab` installed Faker 40.69.0 and ReportLab 5.1.3 (plus Pillow, a ReportLab dependency) on Python 3.14, with no pins or workarounds.
+- **Domain (`src/findora/invoices/`):**
+  - `models.py`: as specified. `extra="forbid"`, so a misspelt field fails loudly.
+  - `rules.py`: the 12 rule IDs and severities, plus `REQUIRED_FIELDS`, `EXPECTED_VAT_RATE` (19) and `AMOUNT_TOLERANCE` (0.01).
+  - **Two small modules beyond the spec's file list:**
+    - `identifiers.py`: IBAN mod-97 and DE VAT ID check digit (ISO 7064 MOD 11,10).
+    - `company.py`: `NORDVALE`.
+
+    Both are needed by the generator now and by the T11 rules later, so they live in the domain package instead of the script. The helpers are tested against documented example values (`DE89370400440532013000`, `DE136695976`).
+- **Generator (`scripts/invoice_generator/`):**
+  - **`data.py`:**
+    - A seeded `random.Random` and `Faker("de_DE")` with `seed_instance`.
+    - 12 suppliers, so suppliers repeat across invoices, as in reality.
+    - 15 warehouse and packaging products.
+    - Payment terms of 14 or 30 days.
+    - The delivery date is 0–7 days before the issue date.
+  - **Fictional banks:** "Musterbank" and "Beispielbank" with bank codes `99xxxxxx`. Those codes lie outside the German regional ranges, so generated IBANs cannot point to a real bank.
+  - **`layout.py`:**
+    - One A4 layout, `standard-v1`.
+    - Dates are printed as `09 Mar 2026`, with a fixed month table so the system locale does not matter. Amounts are printed as `1,234.56`, and IBANs in groups of four.
+    - Fields that are `None` are not printed.
+    - Every page carries the footer "Synthetic invoice generated for testing. Not a real business document."
+    - `invariant=1` makes the output byte-deterministic, so the ReportLab escalation point did not arise.
+  - **`dataset.py`:**
+    - Builds 20 clean invoices (0001–0020) and 12 seeded invoices (0021–0032), one for each rule.
+    - A seeded invoice's totals are kept consistent with its printed (wrong) values, so it breaks only its labelled rule.
+    - **Missing required field:** the seeded invoice omits the delivery date (the date of supply, required in Germany).
+    - **Unexpected VAT rate:** a consistent one-line invoice at the reduced 7% rate.
+    - **Confirmed duplicate (0031):** a copy of 0003 marked "COPY", so the file bytes differ but supplier, number, date and gross total are the same.
+    - **Suspected duplicate (0032):** reuses 0008's supplier and number, with a different date and amounts.
+    - Duplicate detection only looks at *earlier* documents, as it would for stored invoices.
+- **`expected_issues[].field`** names the primary affected field (for example `line_items[3].net_amount`, `customer`). T17 should match issues mainly on `rule_id`. T11 may report a field more precisely.
+- **`tests/invoices/reference_rules.py`:** a small reference implementation of the rule semantics. It is used only by the dataset tests and is a starting point for T11.
+- **Docker:** the dev stage copies `scripts/` and `datasets/`, and `.dockerignore` lets `scripts/invoice_generator/` through. The runtime stage still copies only `src/`.
+
 ## Completion report
+- **Status:** done-pending-push. Everything is verified locally. The remote CI run is pending, because it needs an approved push and a PR.
+- **Changed files:**
+  - **Domain:** `src/findora/invoices/{__init__,models,rules,identifiers,company}.py`
+  - **Generator:** `scripts/__init__.py`, `scripts/invoice_generator/{__init__,__main__,data,layout,dataset}.py`
+  - **Dataset:** `datasets/invoices/v1/`: 32 PDFs, 32 gold JSON files and `manifest.json`
+  - **Tests:** `tests/invoices/{__init__,test_models,test_identifiers,test_rules,test_dataset_v1,reference_rules}.py`, `tests/test_invoice_generator.py`
+  - **Dependencies:** `pyproject.toml`, `uv.lock`
+  - **Build:** `Dockerfile`, `.dockerignore`, `.gitattributes`
+  - **Docs:** `CLAUDE.md`, `README.md`, `ROADMAP.md`, this spec
+- **Key code paths:**
+  - `scripts/invoice_generator/dataset.py::build_documents` (the clean invoices and the 12 seeders) and `write_dataset` (files and manifest)
+  - `layout.py::render_invoice`
+  - `findora.invoices.identifiers`
+- **Decisions:**
+  - The domain package gained `identifiers.py` and `company.py`, because the generator and T11 share them.
+  - The `99xxxxxx` bank codes are clearly fictional.
+  - The missing-field seed is the delivery date.
+  - Duplicates are checked only against earlier documents.
+  - The dev image copies `scripts/` and `datasets/`. The runtime image is unchanged.
+- **Quality gates:** ruff check ✔ · ruff format ✔ · pytest 458 passed, 7 skipped (DB tests on the host, because `FINDORA_TEST_DATABASE_URL` is not set).
+  - **Docker, isolated project `findora-t07`, dev image against PostgreSQL:** 456 passed, 9 skipped. All 9 are git-fingerprint tests, because the slim image has no git. No database tests were skipped.
+  - **Runtime image:** checked to contain neither `faker` nor `reportlab`.
+- **Code review: APPROVE**, with 2 minor findings and 1 nit. All three were fixed, and the work-tree fingerprint was unchanged.
+  1. Some e-mail domains contained umlauts. They are now folded to ASCII (`muehle.example`), the dataset was regenerated, and the e-mail test also asserts ASCII.
+  2. Nothing protected the dataset from line-ending conversion. `.gitattributes` now has `datasets/** -text`.
+  3. A hard-coded `0.19` is replaced by `EXPECTED_VAT_RATE / 100`.
+- **QA: PASS** on AC1–AC8, and the fingerprint was unchanged. QA checked AC1 from files, because its tools can't build images. The implementer checked the runtime image (see above). The review part of AC8 is confirmed by the resolutions above.
+- **Open issues and skipped checks:**
+  - **Remote CI** has not run yet.
+  - **Leftover volume:** the isolated verification project left a volume, `findora-t07_pgdata`. Deleting it with `down -v` needs owner approval.
+  - **Faker `de_DE` addresses** sometimes use Austrian-style house numbers such as `99/40`. That is acceptable for synthetic data.

@@ -1,0 +1,67 @@
+{
+  "document_id": "0021",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "FKK-2026-00533",
+    "issue_date": "2026-03-02",
+    "delivery_date": "2026-02-27",
+    "due_date": "2026-04-01",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Flantz Kroker KGaA",
+      "street": "Marianne-Reising-Gasse 99/40",
+      "postal_code": "16613",
+      "city": "Querfurt",
+      "country_code": "DE",
+      "vat_id": "DE626018158"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE69990101010922121676",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Barcode label roll 100x50",
+        "quantity": "3",
+        "unit_price": "8.06",
+        "vat_rate": "19",
+        "net_amount": "24.18"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "5",
+        "unit_price": "20.24",
+        "vat_rate": "19",
+        "net_amount": "111.20"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "20",
+        "unit_price": "27.55",
+        "vat_rate": "19",
+        "net_amount": "551.00"
+      }
+    ],
+    "net_total": "686.38",
+    "vat_total": "130.41",
+    "gross_total": "816.79"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "line_net_mismatch",
+      "field": "line_items[1].net_amount"
+    }
+  ],
+  "duplicate_of": null
+}

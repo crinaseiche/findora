@@ -1,0 +1,69 @@
+{
+  "document_id": "0009",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "PXX-2026-00293",
+    "issue_date": "2026-02-15",
+    "delivery_date": "2026-02-14",
+    "due_date": "2026-03-17",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Pieper",
+      "street": "Zahnallee 7-7",
+      "postal_code": "17603",
+      "city": "Freising",
+      "country_code": "DE",
+      "vat_id": "DE811471045"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE47990404049812263087",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "6",
+        "unit_price": "1.52",
+        "vat_rate": "19",
+        "net_amount": "9.12"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "12",
+        "unit_price": "280.62",
+        "vat_rate": "19",
+        "net_amount": "3367.44"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "12",
+        "unit_price": "6.52",
+        "vat_rate": "19",
+        "net_amount": "78.24"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "50",
+        "unit_price": "177.78",
+        "vat_rate": "19",
+        "net_amount": "8889.00"
+      }
+    ],
+    "net_total": "12343.80",
+    "vat_total": "2345.32",
+    "gross_total": "14689.12"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

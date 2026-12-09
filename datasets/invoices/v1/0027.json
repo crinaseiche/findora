@@ -1,0 +1,74 @@
+{
+  "document_id": "0027",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "FKK-2026-00667",
+    "issue_date": "2026-05-04",
+    "delivery_date": "2026-05-02",
+    "due_date": "2026-05-18",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Flantz Kroker KGaA",
+      "street": "Marianne-Reising-Gasse 99/40",
+      "postal_code": "16613",
+      "city": "Querfurt",
+      "country_code": "DE",
+      "vat_id": "DE626018158"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE69990101010922221676",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "50",
+        "unit_price": "2.83",
+        "vat_rate": "19",
+        "net_amount": "141.50"
+      },
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "25",
+        "unit_price": "16.97",
+        "vat_rate": "19",
+        "net_amount": "424.25"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "6",
+        "unit_price": "18.12",
+        "vat_rate": "19",
+        "net_amount": "108.72"
+      },
+      {
+        "description": "Barcode label roll 100x50",
+        "quantity": "3",
+        "unit_price": "8.90",
+        "vat_rate": "19",
+        "net_amount": "26.70"
+      }
+    ],
+    "net_total": "701.17",
+    "vat_total": "133.22",
+    "gross_total": "834.39"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "iban_invalid",
+      "field": "bank.iban"
+    }
+  ],
+  "duplicate_of": null
+}

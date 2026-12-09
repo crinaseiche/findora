@@ -15,7 +15,11 @@
 .idea/
 .vscode/
 
-# Not needed inside the image
+# Not needed inside the image. scripts/ and datasets/ are copied only into the
+# dev image (the invoice generator and gold dataset tests, T07).
 docs/
-scripts/
+scripts/*
+!scripts/__init__.py
+!scripts/invoice_generator/
+scripts/**/__pycache__/
 *.md

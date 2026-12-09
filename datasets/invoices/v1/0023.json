@@ -1,0 +1,81 @@
+{
+  "document_id": "0023",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "MEA-2026-00573",
+    "issue_date": "2026-10-11",
+    "delivery_date": "2026-10-11",
+    "due_date": "2026-10-25",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Mühle Eberhardt AG",
+      "street": "Naserstraße 2/3",
+      "postal_code": "54728",
+      "city": "Forst",
+      "country_code": "DE",
+      "vat_id": "DE523667121"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE53990404046658142303",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Forklift battery service",
+        "quantity": "4",
+        "unit_price": "262.29",
+        "vat_rate": "19",
+        "net_amount": "1049.16"
+      },
+      {
+        "description": "Shelf rack 2000x1000x500",
+        "quantity": "4",
+        "unit_price": "256.36",
+        "vat_rate": "19",
+        "net_amount": "1025.44"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "50",
+        "unit_price": "10.86",
+        "vat_rate": "19",
+        "net_amount": "543.00"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "10",
+        "unit_price": "21.11",
+        "vat_rate": "19",
+        "net_amount": "211.10"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "1",
+        "unit_price": "322.53",
+        "vat_rate": "19",
+        "net_amount": "322.53"
+      }
+    ],
+    "net_total": "3151.23",
+    "vat_total": "603.73",
+    "gross_total": "3754.96"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "vat_total_mismatch",
+      "field": "vat_total"
+    }
+  ],
+  "duplicate_of": null
+}

@@ -1,0 +1,55 @@
+{
+  "document_id": "0018",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "KXX-2026-00439",
+    "issue_date": "2026-06-17",
+    "delivery_date": "2026-06-10",
+    "due_date": "2026-07-01",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Krause",
+      "street": "Theda-Misicher-Ring 891",
+      "postal_code": "34236",
+      "city": "Nordhausen",
+      "country_code": "DE",
+      "vat_id": "DE897543239"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE90990101016762098351",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "1",
+        "unit_price": "38.84",
+        "vat_rate": "19",
+        "net_amount": "38.84"
+      },
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "20",
+        "unit_price": "4.34",
+        "vat_rate": "19",
+        "net_amount": "86.80"
+      }
+    ],
+    "net_total": "125.64",
+    "vat_total": "23.87",
+    "gross_total": "149.51"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

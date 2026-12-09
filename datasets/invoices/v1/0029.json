@@ -1,0 +1,88 @@
+{
+  "document_id": "0029",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "KXX-2026-00728",
+    "issue_date": "2026-02-21",
+    "delivery_date": "2026-02-17",
+    "due_date": "2026-03-07",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Klotz",
+      "street": "Katja-Rädel-Ring 94",
+      "postal_code": "25388",
+      "city": "Sigmaringen",
+      "country_code": "DE",
+      "vat_id": "DE756321221"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE81990202022828307593",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "quantity": "2",
+        "unit_price": "28.87",
+        "vat_rate": "19",
+        "net_amount": "57.74"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "4",
+        "unit_price": "12.20",
+        "vat_rate": "19",
+        "net_amount": "48.80"
+      },
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "4",
+        "unit_price": "2.89",
+        "vat_rate": "19",
+        "net_amount": "11.56"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "50",
+        "unit_price": "43.85",
+        "vat_rate": "19",
+        "net_amount": "2192.50"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "12",
+        "unit_price": "6.91",
+        "vat_rate": "19",
+        "net_amount": "82.92"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "2",
+        "unit_price": "23.81",
+        "vat_rate": "19",
+        "net_amount": "47.62"
+      }
+    ],
+    "net_total": "2441.14",
+    "vat_total": "463.82",
+    "gross_total": "2904.96"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "vat_id_invalid",
+      "field": "supplier.vat_id"
+    }
+  ],
+  "duplicate_of": null
+}

@@ -26,6 +26,10 @@ Findora is a production-oriented AI engineering learning project, focused on doc
   - `tests/test_api_characterization.py` pins the public API contract, including an OpenAPI snapshot in `tests/snapshots/openapi.json`. Its assertions must not be edited to make a refactoring pass.
   - `tests/hooks/` covers the Claude Code guard hooks.
 - List the models available to your API key: `uv run python scripts/list_gemini_models.py`
+- **Gold dataset (T07):** `uv run python -m scripts.invoice_generator --seed 7 --out datasets/invoices/v1` regenerates `datasets/invoices/v1/`.
+  - The output is byte-deterministic, and a test checks that the committed copy matches it.
+  - Changing the generator, the layout or `findora.invoices` changes the dataset. Regenerate and commit both together.
+  - The generator uses dev-only dependencies (Faker, ReportLab). The dev Docker image includes `scripts/` and `datasets/`; the runtime image does not.
 - **CI** (`.github/workflows/ci.yml`) runs on pull requests, on pushes to `main` and on manual dispatch. A branch push without an open PR is not built. It has two jobs, which are also the required checks:
   - `Lint, format and tests`: Python 3.14, `uv sync --frozen`, `ruff check`, `ruff format --check` and `pytest -rs` against a PostgreSQL 17 service.
   - `Docker build and smoke test`: builds the images, runs `compose up` (db, migrate, app), checks `/health` reports the database as `ok`, and runs the suite in the dev image.
@@ -84,6 +88,12 @@ Copy `.env.example` to `.env`.
   - `repositories.py`: `DocumentRepository`. It flushes; committing is the caller's decision.
   - `migrations/`: Alembic.
 - **`GET /health`** returns `{"status": "ok", "database": "ok" | "unavailable" | "not_configured"}`. The `database` field is additive (T06), and the OpenAPI document is unchanged.
+- **`findora/invoices/`:** the invoice domain, with no I/O and no LLM.
+  - `models.py`: `Invoice`, `Party`, `BankDetails` and `LineItem` (R3). Amounts are `Decimal`, and every field is optional.
+  - `rules.py`: rule IDs, severities, required fields, the expected VAT rate and the ±0.01 tolerance. The rules themselves come in T11.
+  - `identifiers.py`: IBAN mod-97 and German VAT ID check digits.
+  - `company.py`: `NORDVALE`, the fictional customer.
+- **`datasets/invoices/v1/`:** 20 clean and 12 error-seeded invoices (PDF and gold JSON), plus `manifest.json` with hashes and the `smoke`, `clean` and `seeded` splits.
 - **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 
 ## Engineering Principles

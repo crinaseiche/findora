@@ -74,6 +74,7 @@ uv run ruff check . && uv run ruff format --check .   # lint and format
 uv run pytest                                          # default suite: fakes only, no paid LLM calls
 uv run alembic -c pyproject.toml upgrade head          # apply migrations (needs DATABASE_URL)
 docker compose run --rm test                           # full suite in Docker against PostgreSQL
+uv run python -m scripts.invoice_generator             # regenerate the synthetic gold dataset (deterministic)
 ```
 
 - **Database tests** (`tests/db/`) need `FINDORA_TEST_DATABASE_URL`. The database name must end with `_test` or start with `test_`. Without it they skip with a reason. In CI and in the Docker `test` service they are required.
