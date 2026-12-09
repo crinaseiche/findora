@@ -1,4 +1,21 @@
+# Python
 .venv/
-.env
 __pycache__/
 .pytest_cache/
+.ruff_cache/
+
+# Secrets and local environment (only .env.example is versioned)
+.env
+.env.*
+!.env.example
+
+# IDE / editor
+.idea/
+.vscode/
+
+# Claude Code: version shared project config only; ignore local, personal and runtime files
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/skills/
+!.claude/hooks/
