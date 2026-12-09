@@ -5,16 +5,46 @@ service is replaced with a fake through FastAPI dependency overrides.
 """
 
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from langchain_google_genai.chat_models import GoogleAPIError
 
-from main import app, get_extraction_service
-from schemas import ExtractionResponse
+from findora.api.extractions import get_extraction_service
+from findora.config import get_settings
+from findora.main import app
+from findora.text_extraction.errors import ProviderUnavailableError
+from findora.text_extraction.schemas import ExtractionResponse
+
+SETTINGS_ENV_VARS = ("GEMINI_API_KEY", "GEMINI_MODEL", "LOG_LEVEL")
+
+
+@pytest.fixture(autouse=True)
+def isolated_settings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[None]:
+    """Isolate every test from the developer's environment and `.env` file.
+
+    Tests run from an empty directory (no `.env` to find), without the
+    Findora variables, and with a fresh `get_settings()` cache, so "works
+    without configuration" is really tested, including the app lifespan.
+    """
+    for name in SETTINGS_ENV_VARS:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.chdir(tmp_path)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 class FakeExtractionService:
-    """Stands in for ExtractionService: no API key, no network."""
+    """Stands in for ExtractionService: no API key, no network.
+
+    It honours the real service's contract: provider exceptions are translated
+    into domain errors (the real translation is unit-tested separately in
+    tests/test_text_extraction_service.py).
+    """
 
     def __init__(
         self,
@@ -27,6 +57,8 @@ class FakeExtractionService:
 
     def extract(self, text: str) -> ExtractionResponse | None:
         self.received_texts.append(text)
+        if isinstance(self.error, GoogleAPIError):
+            raise ProviderUnavailableError(str(self.error)) from self.error
         if self.error is not None:
             raise self.error
         return self.response

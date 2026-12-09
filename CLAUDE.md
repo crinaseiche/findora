@@ -4,28 +4,45 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Findora is a small FastAPI service that extracts structured information (technologies, locations, summary) from free text using Gemini via LangChain. Python >=3.14, managed with `uv`.
+Findora is a FastAPI service that is growing into an invoice extraction platform (see `ROADMAP.md`). Today it exposes a legacy endpoint that extracts structured information (technologies, locations, summary) from free text using Gemini via LangChain. Python >=3.14, managed with `uv`.
 
 ## Commands
 
-- Install deps: `uv sync`
-- Run the API (dev): `uv run uvicorn main:app --reload`
+- Install deps (also installs the `findora` package in editable mode): `uv sync`
+- Run the API (dev): `uv run uvicorn findora.main:app --reload`
 - Lint/format: `uv run ruff check .` / `uv run ruff format .`
-- Tests: `uv run pytest` (single test: `uv run pytest path/to/test.py::test_name`). The default run deselects `live` tests (real paid LLM calls). Tests use a fake extraction service via `app.dependency_overrides`; `tests/test_api_characterization.py` pins the public API contract (including an OpenAPI snapshot in `tests/snapshots/openapi.json`) and must not be edited to make a refactoring pass.
-- List models available to your API key: `uv run python list_gemini_models.py`
+- Tests: `uv run pytest` (single test: `uv run pytest path/to/test.py::test_name`).
+  - The default run deselects `live` tests, which make real, paid LLM calls.
+  - Tests replace dependencies through `app.dependency_overrides`, using fake services or fake LangChain runnables.
+  - `tests/test_api_characterization.py` pins the public API contract, including an OpenAPI snapshot in `tests/snapshots/openapi.json`. Its assertions must not be edited to make a refactoring pass.
+- List the models available to your API key: `uv run python scripts/list_gemini_models.py`
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `GEMINI_MODEL`. Both are read with `os.environ[...]` in `ExtractionService.__init__` (which also calls `load_dotenv()`). The service is created lazily by the `get_extraction_service()` dependency on the first extraction request, so the app imports and `/health` works without them.
+Copy `.env.example` to `.env`.
+
+- **How settings are read:** `findora.config.Settings` (pydantic-settings) reads environment variables and `.env`. Settings are created lazily through `get_settings()`, never at import time.
+- **Variables:** `GEMINI_API_KEY` (a `SecretStr`), `GEMINI_MODEL` and `LOG_LEVEL`.
+- **Without them:** the app starts, and `POST /api/v1/extractions` answers `503 "AI provider is not configured."`.
 
 ## Architecture
 
-Flat module layout, three layers:
+`src/` layout. The package is `findora` (see ADR-0004).
 
-- `main.py` — FastAPI app. `ExtractionService` is created lazily and cached by the `get_extraction_service()` FastAPI dependency. Endpoints: `GET /health` and `POST /api/v1/extractions`. `GoogleAPIError` from the provider is mapped to HTTP 503.
-- `extraction_service.py` — wraps `ChatGoogleGenerativeAI` with `.with_structured_output(ExtractionResponse)`, so the LLM returns a validated Pydantic object directly. The client is configured with `timeout=30` and `max_retries=0` (no automatic retries).
-- `schemas.py` — Pydantic models for the request and response. The `Field(description=...)` text on `ExtractionResponse` is part of the prompt sent to the model through structured output, so changing descriptions changes extraction behavior.
-
+- **`findora/main.py`:** `create_app()` registers the routers and error handlers. The lifespan hook configures logging. `app` is the uvicorn target.
+- **`findora/config.py`:** `Settings` and `get_settings()`.
+- **`findora/api/`:** the HTTP layer.
+  - `health.py`: `GET /health`.
+  - `extractions.py`: `POST /api/v1/extractions`, plus the `get_extraction_service()` dependency, which builds the Gemini-backed service once per configuration.
+  - `error_handlers.py`: maps domain errors to HTTP:
+    - `ProviderUnavailableError` → 503
+    - `ProviderNotConfiguredError` → 503
+    - `InvalidProviderResponseError` → 502
+- **`findora/text_extraction/`:** the legacy free-text feature.
+  - `service.py`: `ExtractionService` receives a structured-output runnable through its constructor, so a fake can be injected in tests. `build_gemini_extraction_service()` wraps `ChatGoogleGenerativeAI(timeout=30, max_retries=0).with_structured_output(ExtractionResponse)`. The service translates `GoogleAPIError` into domain errors.
+  - `schemas.py`: the request and response models. The `Field(description=...)` text on `ExtractionResponse` is part of the prompt, so changing a description changes extraction behaviour.
+  - `errors.py`: the domain errors.
+- **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 
 ## Project Goals
 

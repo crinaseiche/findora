@@ -1,6 +1,6 @@
 # T03: `src/findora/` package layout, settings and logging
 
-- **Status:** planned
+- **Status:** done
 - **Batch:** 1
 - **Related ADRs:** ADR-0004 (package layout, created in this task)
 
@@ -99,3 +99,69 @@ Invoice code, DB, Docker, LangChain `init_chat_model`, which comes in T09. The l
 
 - A `uv_build` incompatibility with the installed uv version (falling back to `hatchling` needs approval).
 - Any change to the HTTP contract beyond the error cases documented above.
+
+## Implementation notes
+
+- **Move:** files were moved with `git mv`: `main.py` → `src/findora/main.py`, `extraction_service.py` → `src/findora/text_extraction/service.py`, `schemas.py` → `src/findora/text_extraction/schemas.py`, `list_gemini_models.py` → `scripts/`.
+- **`ExtractionService` constructor:** it now receives the structured-output runnable (constructor injection), and `build_gemini_extraction_service()` creates the real one. This is what makes the real service unit-testable with a fake `RunnableLambda`, with no network involved.
+- **Dependency chain:** `get_extraction_service(settings=Depends(get_settings))` raises `ProviderNotConfiguredError` when the key or model is missing. The service itself is cached per `(api_key, model)`. The exceptions `lru_cache` doesn't cache are handled by the explicit config check.
+- **Extra file `api/error_handlers.py`** (not in the original spec table): app-level exception handlers are needed because `ProviderNotConfiguredError` is raised inside a dependency, outside the route body.
+- **Characterization tests:** only import paths changed (`findora.main`, `findora.api.extractions`). The conftest `FakeExtractionService` now honours the new service contract: it translates `GoogleAPIError` into `ProviderUnavailableError`, as the real service does. The real translation is tested in `tests/test_text_extraction_service.py`. Together these keep the original `GoogleAPIError → 503` assertion meaningful.
+- **Contract regression caught:** adding `-> dict[str, str]` to `/health` changed its OpenAPI response schema, and the snapshot test caught it. The fix was `response_model=None`, which keeps the type hint and the original documented schema.
+- **Logging:** logging is configured in the FastAPI `lifespan` hook at startup, not at import. Log messages record the length and latency of each request, never the text or any key.
+- **Manual check:** `env -u GEMINI_API_KEY -u GEMINI_MODEL uv run uvicorn findora.main:app` starts, and `GET /health` returns 200 `{"status":"ok"}`.
+- **`python-dotenv`** stays in the dependencies: pydantic-settings uses it to read `.env`. The legacy explicit `load_dotenv()` call was removed.
+- **`pydantic-settings`** was added at `>=2.16.4` (pre-approved).
+- **Review round 1 (CHANGES_REQUESTED) and how each finding was resolved:**
+  1. *Important.* With the default `json_schema` method, Gemini's `with_structured_output` raises `OutputParserException` on malformed or mismatched output, and `ModelRefusalError` on a refusal, instead of returning `None`. That path was still an unhandled 500. **Fixed:**
+     - Both exceptions now become `InvalidProviderResponseError` (502).
+     - The generic langchain-core `ModelError` family (rate limits, timeouts, connection errors) now becomes `ProviderUnavailableError` (503), alongside `GoogleAPIError`.
+     - Only the exception *type* is logged, because parser messages can echo the model output.
+     - New tests cover parser failure (including that nothing leaks into logs), refusal, and a generic model error.
+  2. *Minor.* The lifespan read the real `.env` from the current directory, so the "no configuration" tests depended on the developer machine. **Fixed** with an autouse `isolated_settings` fixture: each test runs from an empty temporary directory, with the Findora variables removed and a fresh `get_settings` cache.
+  3. *Minor.* `LOG_LEVEL=info` was rejected. **Fixed** with a case-normalising validator, and a test.
+  4. *Nit.* The conftest fake translates errors itself. Accepted, as documented above.
+- **Review round 2: APPROVE, 2 minor findings and 2 nits.**
+  1. *Minor.* Catching the whole `ModelError` family turned permanent errors into 503 "temporarily unavailable", an HTTP contract change the spec didn't cover. These are auth (401), permission (403), not-found and invalid-request (400/404) and context overflow. **Fixed by narrowing:** only transient errors map to 503:
+     - `GoogleAPIError` (Gemini 5xx, the original mapping)
+     - `ModelRateLimitError`
+     - `ModelTimeoutError`
+     - `ModelConnectionError`
+
+     Non-transient errors stay unmapped, exactly as before T03. A test asserts that an authentication error is not mapped.
+  2. *Minor.* The comment overstated what was caught. **Fixed:** the comment now says the LangChain types cover providers *that raise them*. The remaining unhandled 500 paths (auth, unknown model, invalid request, transport errors that Gemini doesn't classify) are unchanged from before T03, and are left for T09's provider-agnostic error handling.
+  3. *Nit.* The error paths didn't log latency. **Fixed.**
+  4. *Nit.* There is no `caplog` test for the API key. Accepted: the service never receives the key (it is injected into the client only by `build_gemini_extraction_service`), and `test_api_key_is_hidden_in_repr` covers settings.
+
+## Completion report
+
+- **Status:** done
+- **Changed files:**
+  - Moved (git mv): `main.py`, `extraction_service.py`, `schemas.py` → `src/findora/...`; `list_gemini_models.py` → `scripts/`
+  - New:
+    - `src/findora/{__init__,config,logging_config}.py`
+    - `src/findora/api/{__init__,health,extractions,error_handlers}.py`
+    - `src/findora/text_extraction/{__init__,errors}.py`
+    - `tests/{test_config,test_api_errors,test_text_extraction_service}.py`
+    - `docs/adr/0004-src-package-layout.md`
+  - Modified: `pyproject.toml` (build system, ruff `src`, pydantic-settings), `uv.lock`, `tests/conftest.py`, the T02 test import lines, `CLAUDE.md`, `.env.example`, `ROADMAP.md`, the ADR index.
+- **Key code paths:**
+  - Request flow: `POST /api/v1/extractions` → `get_extraction_service(settings=Depends(get_settings))` → `ExtractionService.extract()`.
+  - The service translates provider errors into domain errors, and `api/error_handlers.py` maps those to 502/503.
+  - The `lifespan` hook configures logging at startup.
+- **Decisions:**
+  - Constructor injection of the structured-output runnable, so a fake can stand in.
+  - Settings injected through `Depends`.
+  - Only transient provider errors map to 503.
+  - `response_model=None` on `/health` keeps the OpenAPI contract unchanged.
+- **Quality gates:**
+  - ruff check ✔
+  - ruff format ✔ (39 files)
+  - pytest: 26 passed, 0 skipped (isolated from `.env` and the environment)
+  - Manual uvicorn startup without keys → `/health` 200
+- **Code review:**
+  - Round 1: CHANGES_REQUESTED. 1 important finding (parser exceptions → 500) and 2 minor, all fixed.
+  - Round 2: APPROVE. 2 minor findings and 2 nits. The mapping was narrowed to transient errors, the comment was corrected, latency is now logged on error paths, and the API-key caplog nit was accepted with a reason.
+- **QA:** OVERALL PASS. AC1–AC7 PASS.
+- **Open issues / skipped checks:** permanent provider errors (auth, unknown model, invalid request) are still unhandled 500s, as before T03. Deferred to T09.
+- **Commit:** see `git log` (subject `T03: ...`).

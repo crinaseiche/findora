@@ -14,7 +14,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from langchain_google_genai.chat_models import GoogleAPIError
 
-from main import app
+from findora.main import app
 from tests.conftest import FakeExtractionService
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +102,7 @@ def test_app_imports_without_llm_configuration(tmp_path: Path) -> None:
     env["PYTHONPATH"] = str(PROJECT_ROOT)
 
     result = subprocess.run(
-        [sys.executable, "-c", "import main; print(main.app.title)"],
+        [sys.executable, "-c", "import findora.main as main; print(main.app.title)"],
         check=False,
         cwd=tmp_path,
         env=env,

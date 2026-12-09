@@ -7,15 +7,22 @@ dependencies = [
     "google-genai>=3.6.1",
     "langchain-google-genai>=4.5.2",
     "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
     "pypdf>=7.1.1",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.34",
     "uvicorn>=0.54.0",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+src = ["src", "tests"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
 # Live tests call real (paid) LLM APIs: deselected by default (ADR-0002).
 addopts = "-m 'not live'"
 markers = [
