@@ -30,6 +30,8 @@ Findora is a production-oriented AI engineering learning project, focused on doc
   - The output is byte-deterministic, and a test checks that the committed copy matches it.
   - Changing the generator, the layout or `findora.invoices` changes the dataset. Regenerate and commit both together.
   - The generator uses dev-only dependencies (Faker, ReportLab). The dev Docker image includes `scripts/` and `datasets/`; the runtime image does not.
+- **Evaluation (T10):** `uv run python -m findora.evals.run [--split smoke|clean|seeded] [--max-docs N] [--max-calls N] [--max-cost USD] [--fake]` writes JSON and Markdown reports to `evals/results/`.
+  - `--fake` is free. A real run is paid: it needs owner approval and `FINDORA_ALLOW_PAID_CALLS=1`.
 - **CI** (`.github/workflows/ci.yml`) runs on pull requests, on pushes to `main` and on manual dispatch. A branch push without an open PR is not built. It has two jobs, which are also the required checks:
   - `Lint, format and tests`: Python 3.14, `uv sync --frozen`, `ruff check`, `ruff format --check` and `pytest -rs` against a PostgreSQL 17 service.
   - `Docker build and smoke test`: builds the images, runs `compose up` (db, migrate, app), checks `/health` reports the database as `ok`, and runs the suite in the dev image.
@@ -113,6 +115,8 @@ Copy `.env.example` to `.env`.
     - It returns `InvoiceExtraction` (the invoice, missing and invalid fields, raw output and `Metering`).
     - Unusable output (a refusal, `max_tokens`, a parse failure) raises `UnusableExtractionError`, which carries the metering.
   - `pricing.py`: the dated price table, with its sources. An unknown model gets no estimate.
+- **`findora/evals/`:** the evaluation harness (T10).
+  - `dataset.py` loads a split and checks hashes; `metrics.py` scores each field; `budget.py` holds the caps and the pre-flight estimate; `runner.py` is the loop; `report.py` writes the reports; `run.py` is the CLI.
 - **`datasets/invoices/v1/`:** 20 clean and 12 error-seeded invoices (PDF and gold JSON), plus `manifest.json` with hashes and the `smoke`, `clean` and `seeded` splits.
 - **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 

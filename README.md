@@ -81,6 +81,9 @@ uv run python -m scripts.invoice_generator             # regenerate the syntheti
 
 - **Database tests** (`tests/db/`) need `FINDORA_TEST_DATABASE_URL`. The database name must end with `_test` or start with `test_`. Without it they skip with a reason. In CI and in the Docker `test` service they are required.
 - **Live tests** (`@pytest.mark.live`) make real, paid LLM calls. They are deselected by default and need explicit opt-in and approval (ADR-0002).
+- **Evaluations** compare extractions with the gold dataset and write a report to `evals/results/`:
+  - `uv run python -m findora.evals.run --fake` is free and uses no LLM.
+  - A real run makes **paid** calls. It needs approval and `FINDORA_ALLOW_PAID_CALLS=1`. The defaults are 5 documents and a cap of $0.50.
 - **CI** (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`. It has two jobs:
   - lint, format and tests against PostgreSQL
   - a Docker build and smoke test: images, migrations, `/health`, and the containerised suite.
@@ -98,6 +101,7 @@ The code uses a `src/` layout. The package is `findora`.
 - **`reading/`:** PDF to text (pypdf layout mode). Unsupported files are rejected before any LLM call.
 - **`llm/`:** builds the configured chat model (provider, model, timeout, retries) from settings.
 - **`invoice_extraction/`:** the invoice extractor. It covers the LLM-facing schema, the prompt, the mapper to the domain model, and token, latency and cost metering.
+- **`evals/`:** field-level evaluation against the gold dataset, with cost caps and reports.
 - **`persistence/`:** SQLAlchemy models, repositories and Alembic migrations. It is the only code that talks SQL.
 
 Design decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md):

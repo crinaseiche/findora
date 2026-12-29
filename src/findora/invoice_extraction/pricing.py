@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-PRICE_TABLE_VERSION = "2026-12-10"
+PRICE_TABLE_VERSION = "2026-12-29"
 
 ANTHROPIC_PRICING_URL = "https://platform.claude.com/docs/en/about-claude/pricing"
-_ANTHROPIC_CHECKED_ON = date(2026, 12, 10)
+_ANTHROPIC_CHECKED_ON = date(2026, 12, 29)
 _PER_MILLION = Decimal(1_000_000)
 
 

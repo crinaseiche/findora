@@ -69,6 +69,8 @@ Sources, all official Anthropic documentation:
 - Start-tier rate limits for each model are 4,000 requests per minute, far above our needs. The Start-tier monthly spend cap is $500. New organisations may start on a lower Evaluation tier.
 - Thinking tokens are billed as output tokens. Haiku 5.5 rejects `temperature`, `top_p` and `top_k`.
 
+**Re-checked on 2026-12-29**, before the first paid call: `claude-haiku-5-5` is active (retirement not before 2027-10-07), and all prices in the table are unchanged. Sonnet 5.6 and Opus 5.6 now exist, at the same prices as their 5.5 versions; T27 can consider them.
+
 **Owner decision (2026-12-10):** Claude Haiku 5.5 for the T09 smoke test and the T10 baseline, at effort `low`. This follows the "cheapest model that passes the smoke test" rule above. A more capable model is only considered with measured results (T27).
 
 The price table lives in `src/findora/invoice_extraction/pricing.py`, with the source URL and the date for each entry. Gemini has no verified price entry, so its cost estimate is `None`.
