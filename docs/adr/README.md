@@ -9,6 +9,4 @@ An ADR records a significant decision: its context, the decision itself, the alt
 | [0003](0003-controlled-agentic-development.md) | Controlled agentic development methodology | Accepted |
 | [0004](0004-src-package-layout.md) | `src/findora/` package layout, typed settings and domain errors | Accepted |
 | [0005](0005-postgresql.md) | PostgreSQL as the relational database, run with Docker Compose | Accepted |
-
-Planned:
-- 0006 PDF parser (T08)
+| [0006](0006-pdf-reader.md) | pypdf in layout mode as the PDF reader | Accepted |

@@ -30,11 +30,12 @@ AI proposes and people decide. Every extracted value can be traced to its source
 
 ### Extraction
 - R3: Findora extracts the following data:
-  - **Header:** invoice number, issue date, due date, currency, net total, VAT total, gross total.
-  - **Supplier:** name, address, VAT ID.
-  - **Customer:** name, address, VAT ID.
+  - **Header:** invoice number, issue date, delivery date (date of supply, required on German invoices), due date, currency, net total, VAT total, gross total.
+  - **Supplier:** name, structured address (street, postal code, city, country code), VAT ID.
+  - **Customer:** name, structured address, VAT ID.
   - **Bank details:** IBAN, BIC, bank name.
   - **Line items:** description, quantity, unit price, VAT rate, line net amount.
+  - **Amounts:** exact `Decimal` values, never floating point, rounded half-up to whole cents.
 - R4: The processing workflow (Read → Extract → Validate → Store) is built with LangChain (LLM access, structured output) and LangGraph (orchestration).
 
 ### Validation
@@ -44,14 +45,15 @@ AI proposes and people decide. Every extracted value can be traced to its source
     - net total = sum of line net amounts
     - VAT total matches the VAT rate
     - gross total = net total + VAT total
-    - amounts may differ by at most a stated rounding tolerance
+    - amounts may differ by at most ±0.01 EUR, for rounding
   - **Business rules:**
     - required fields are present
     - the due date is on or after the issue date
     - the IBAN checksum is valid
     - VAT IDs have a valid format
     - the customer is Nordvale Distribution GmbH
-    - the invoice number is not a duplicate for the same supplier
+    - **confirmed duplicate** (`error`): a stored invoice that has not been rejected has the same supplier, invoice number, issue date and gross total. Paying it again would be a double payment.
+    - **potential duplicate** (`warning`): the same supplier and invoice number, but other key values differ.
 - R6: Each finding is an issue with a rule ID, the affected field, a severity and a message.
   - **`error` (critical):** blocks approval.
   - **`warning`:** the reviewer may override it, but must give a reason.

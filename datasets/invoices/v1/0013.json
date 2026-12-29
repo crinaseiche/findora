@@ -1,0 +1,69 @@
+{
+  "document_id": "0013",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "FKK-2026-00331",
+    "issue_date": "2026-06-03",
+    "delivery_date": "2026-05-28",
+    "due_date": "2026-06-17",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Flantz Kroker KGaA",
+      "street": "Marianne-Reising-Gasse 99/40",
+      "postal_code": "16613",
+      "city": "Querfurt",
+      "country_code": "DE",
+      "vat_id": "DE626018158"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE69990101010922121676",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "20",
+        "unit_price": "158.65",
+        "vat_rate": "19",
+        "net_amount": "3173.00"
+      },
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "3",
+        "unit_price": "10.24",
+        "vat_rate": "19",
+        "net_amount": "30.72"
+      },
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "6",
+        "unit_price": "4.34",
+        "vat_rate": "19",
+        "net_amount": "26.04"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "50",
+        "unit_price": "24.58",
+        "vat_rate": "19",
+        "net_amount": "1229.00"
+      }
+    ],
+    "net_total": "4458.76",
+    "vat_total": "847.16",
+    "gross_total": "5305.92"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

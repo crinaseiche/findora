@@ -1,0 +1,55 @@
+{
+  "document_id": "0003",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "RSA-2026-00160",
+    "issue_date": "2026-07-25",
+    "delivery_date": "2026-07-22",
+    "due_date": "2026-08-24",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Römer Stoll AG & Co. KGaA",
+      "street": "Pero-Dietz-Weg 19",
+      "postal_code": "78657",
+      "city": "Karlsruhe",
+      "country_code": "DE",
+      "vat_id": "DE199603084"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE16990202025538829718",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "10",
+        "unit_price": "3.63",
+        "vat_rate": "19",
+        "net_amount": "36.30"
+      },
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "quantity": "4",
+        "unit_price": "20.75",
+        "vat_rate": "19",
+        "net_amount": "83.00"
+      }
+    ],
+    "net_total": "119.30",
+    "vat_total": "22.67",
+    "gross_total": "141.97"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

@@ -1,0 +1,67 @@
+{
+  "document_id": "0032",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "SGX-2026-00269",
+    "issue_date": "2026-11-19",
+    "delivery_date": "2026-11-15",
+    "due_date": "2026-12-19",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Sorgatz GbR",
+      "street": "Schachtplatz 5/1",
+      "postal_code": "68599",
+      "city": "Cuxhaven",
+      "country_code": "DE",
+      "vat_id": "DE860189559"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE27990303036847766477",
+      "bic": "MUSSDEM1XXX",
+      "bank_name": "Musterbank Süd AG"
+    },
+    "line_items": [
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "12",
+        "unit_price": "17.50",
+        "vat_rate": "19",
+        "net_amount": "210.00"
+      },
+      {
+        "description": "Safety gloves (pair)",
+        "quantity": "50",
+        "unit_price": "4.01",
+        "vat_rate": "19",
+        "net_amount": "200.50"
+      },
+      {
+        "description": "Shipping labels A6 (1000)",
+        "quantity": "4",
+        "unit_price": "40.05",
+        "vat_rate": "19",
+        "net_amount": "160.20"
+      }
+    ],
+    "net_total": "570.70",
+    "vat_total": "108.43",
+    "gross_total": "679.13"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "duplicate_invoice_suspected",
+      "field": "invoice_number"
+    }
+  ],
+  "duplicate_of": "0008"
+}

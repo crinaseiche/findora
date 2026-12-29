@@ -1,0 +1,166 @@
+%PDF-1.3
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
+endobj
+6 0 obj
+<<
+/Author (Findora synthetic invoice generator) /CreationDate (D:20000101000000+00'00') /Creator (Findora synthetic invoice generator) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Invoice FKK-2026-00331) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Length 4051
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 50 781.8898 Tm (Flantz Kroker KGaA) Tj T* ET
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 765.8898 Tm (Marianne-Reising-Gasse 99/40) Tj T* ET
+BT 1 0 0 1 50 753.8898 Tm (16613 Querfurt) Tj T* ET
+BT 1 0 0 1 50 741.8898 Tm (Germany) Tj T* ET
+BT 1 0 0 1 50 729.8898 Tm (VAT ID: DE626018158) Tj T* ET
+BT 1 0 0 1 50 717.8898 Tm (Email: billing@flantz.example) Tj T* ET
+BT /F2 22 Tf 26.4 TL ET
+BT 1 0 0 1 454.8116 779.8898 Tm (INVOICE) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 50 681.8898 Tm (Bill to:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 50 667.8898 Tm (Nordvale Distribution GmbH) Tj T* ET
+BT 1 0 0 1 50 654.8898 Tm (Speicherweg 14) Tj T* ET
+BT 1 0 0 1 50 641.8898 Tm (28197 Bremen) Tj T* ET
+BT 1 0 0 1 50 628.8898 Tm (Germany) Tj T* ET
+BT 1 0 0 1 50 615.8898 Tm (VAT ID: DE318402567) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 681.8898 Tm (Invoice number:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 469.1256 681.8898 Tm (FKK-2026-00331) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 667.8898 Tm (Invoice date:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 490.2356 667.8898 Tm (03 Jun 2026) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 653.8898 Tm (Delivery date:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 487.4656 653.8898 Tm (28 May 2026) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 639.8898 Tm (Due date:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 490.2356 639.8898 Tm (17 Jun 2026) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 625.8898 Tm (Currency:) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 524.1656 625.8898 Tm (EUR) Tj T* ET
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 551.8898 Tm (Pos.) Tj T* ET
+BT 1 0 0 1 85 551.8898 Tm (Description) Tj T* ET
+BT 1 0 0 1 329.997 551.8898 Tm (Qty) Tj T* ET
+BT 1 0 0 1 373.492 551.8898 Tm (Unit price) Tj T* ET
+BT 1 0 0 1 442 551.8898 Tm (VAT) Tj T* ET
+BT 1 0 0 1 483.7876 551.8898 Tm (Amount \(EUR\)) Tj T* ET
+n 50 546.8898 m 545.2756 546.8898 l S
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 531.8898 Tm (1) Tj T* ET
+BT 1 0 0 1 85 531.8898 Tm (Hand-held barcode scanner) Tj T* ET
+BT 1 0 0 1 334.992 531.8898 Tm (20) Tj T* ET
+BT 1 0 0 1 387.478 531.8898 Tm (158.65) Tj T* ET
+BT 1 0 0 1 441.991 531.8898 Tm (19%) Tj T* ET
+BT 1 0 0 1 510.2476 531.8898 Tm (3,173.00) Tj T* ET
+BT 1 0 0 1 50 515.8898 Tm (2) Tj T* ET
+BT 1 0 0 1 85 515.8898 Tm (Plastic storage bin 40 l) Tj T* ET
+BT 1 0 0 1 339.996 515.8898 Tm (3) Tj T* ET
+BT 1 0 0 1 392.482 515.8898 Tm (10.24) Tj T* ET
+BT 1 0 0 1 441.991 515.8898 Tm (19%) Tj T* ET
+BT 1 0 0 1 522.7576 515.8898 Tm (30.72) Tj T* ET
+BT 1 0 0 1 50 499.8898 Tm (3) Tj T* ET
+BT 1 0 0 1 85 499.8898 Tm (Packing tape 50 mm x 66 m) Tj T* ET
+BT 1 0 0 1 339.996 499.8898 Tm (6) Tj T* ET
+BT 1 0 0 1 397.486 499.8898 Tm (4.34) Tj T* ET
+BT 1 0 0 1 441.991 499.8898 Tm (19%) Tj T* ET
+BT 1 0 0 1 522.7576 499.8898 Tm (26.04) Tj T* ET
+BT 1 0 0 1 50 483.8898 Tm (4) Tj T* ET
+BT 1 0 0 1 85 483.8898 Tm (Euro pallet 1200x800) Tj T* ET
+BT 1 0 0 1 334.992 483.8898 Tm (50) Tj T* ET
+BT 1 0 0 1 392.482 483.8898 Tm (24.58) Tj T* ET
+BT 1 0 0 1 441.991 483.8898 Tm (19%) Tj T* ET
+BT 1 0 0 1 510.2476 483.8898 Tm (1,229.00) Tj T* ET
+n 50 473.8898 m 545.2756 473.8898 l S
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 350 453.8898 Tm (Net amount:) Tj T* ET
+BT 1 0 0 1 506.3556 453.8898 Tm (4,458.76) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 350 438.8898 Tm (VAT 19%:) Tj T* ET
+BT 1 0 0 1 514.6956 438.8898 Tm (847.16) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 350 423.8898 Tm (Total due \(EUR\):) Tj T* ET
+BT 1 0 0 1 506.3556 423.8898 Tm (5,305.92) Tj T* ET
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 130 Tm (Payment details) Tj T* ET
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 50 117 Tm (Please transfer the total amount by 17 Jun 2026, quoting the invoice number.) Tj T* ET
+BT 1 0 0 1 50 104 Tm (Bank: Musterbank Nord AG) Tj T* ET
+BT 1 0 0 1 50 92 Tm (IBAN: DE69 9901 0101 0922 1216 76) Tj T* ET
+BT 1 0 0 1 50 80 Tm (BIC: MUSNDEH1XXX) Tj T* ET
+BT /F1 7 Tf 8.4 TL ET
+BT 1 0 0 1 50 40 Tm (Synthetic invoice generated for testing. Not a real business document.) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000524 00000 n 
+0000000592 00000 n 
+0000000919 00000 n 
+0000000978 00000 n 
+trailer
+<<
+/ID 
+[<9ed68c6e87f145f6ce1459e2b5572d77><9ed68c6e87f145f6ce1459e2b5572d77>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
+startxref
+5080
+%%EOF

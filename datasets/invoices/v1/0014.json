@@ -1,0 +1,48 @@
+{
+  "document_id": "0014",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "BRA-2026-00366",
+    "issue_date": "2026-03-23",
+    "delivery_date": "2026-03-23",
+    "due_date": "2026-04-06",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Bonbach Rosemann AG",
+      "street": "Cilli-Sauer-Straße 3",
+      "postal_code": "82462",
+      "city": "Riesa",
+      "country_code": "DE",
+      "vat_id": "DE266131861"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE55990101019548738649",
+      "bic": "MUSNDEH1XXX",
+      "bank_name": "Musterbank Nord AG"
+    },
+    "line_items": [
+      {
+        "description": "Forklift battery service",
+        "quantity": "12",
+        "unit_price": "210.00",
+        "vat_rate": "19",
+        "net_amount": "2520.00"
+      }
+    ],
+    "net_total": "2520.00",
+    "vat_total": "478.80",
+    "gross_total": "2998.80"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

@@ -17,7 +17,19 @@ from findora.main import app
 from findora.text_extraction.errors import ProviderUnavailableError
 from findora.text_extraction.schemas import ExtractionResponse
 
-SETTINGS_ENV_VARS = ("GEMINI_API_KEY", "GEMINI_MODEL", "LOG_LEVEL", "DATABASE_URL")
+SETTINGS_ENV_VARS = (
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "LOG_LEVEL",
+    "DATABASE_URL",
+    "FINDORA_LLM_PROVIDER",
+    "FINDORA_LLM_MODEL",
+    "FINDORA_LLM_TIMEOUT_S",
+    "FINDORA_LLM_MAX_RETRIES",
+    "FINDORA_LLM_MAX_OUTPUT_TOKENS",
+    "FINDORA_LLM_EFFORT",
+    "ANTHROPIC_API_KEY",
+)
 
 
 @pytest.fixture(autouse=True)

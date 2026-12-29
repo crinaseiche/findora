@@ -1,0 +1,55 @@
+{
+  "document_id": "0012",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "KXX-2026-00317",
+    "issue_date": "2026-01-12",
+    "delivery_date": "2026-01-12",
+    "due_date": "2026-02-11",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Klotz",
+      "street": "Katja-Rädel-Ring 94",
+      "postal_code": "25388",
+      "city": "Sigmaringen",
+      "country_code": "DE",
+      "vat_id": "DE756321220"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE81990202022828307593",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "3",
+        "unit_price": "16.88",
+        "vat_rate": "19",
+        "net_amount": "50.64"
+      },
+      {
+        "description": "Strapping band PP 12 mm",
+        "quantity": "4",
+        "unit_price": "33.64",
+        "vat_rate": "19",
+        "net_amount": "134.56"
+      }
+    ],
+    "net_total": "185.20",
+    "vat_total": "35.19",
+    "gross_total": "220.39"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

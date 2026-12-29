@@ -1,0 +1,53 @@
+{
+  "document_id": "0030",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "FDG-2026-00741",
+    "issue_date": "2026-02-13",
+    "delivery_date": "2026-02-09",
+    "due_date": "2026-03-15",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Fröhlich Dörschner GmbH",
+      "street": "Abbas-Rosenow-Platz 15",
+      "postal_code": "39624",
+      "city": "Scheinfeld",
+      "country_code": "DE",
+      "vat_id": "DE750752911"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE25990404040253207296",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "3",
+        "unit_price": "15.79",
+        "vat_rate": "7",
+        "net_amount": "47.37"
+      }
+    ],
+    "net_total": "47.37",
+    "vat_total": "3.32",
+    "gross_total": "50.69"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "vat_rate_unexpected",
+      "field": "line_items[0].vat_rate"
+    }
+  ],
+  "duplicate_of": null
+}

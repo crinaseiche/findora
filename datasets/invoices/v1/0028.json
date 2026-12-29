@@ -1,0 +1,88 @@
+{
+  "document_id": "0028",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "PXX-2026-00695",
+    "issue_date": "2026-03-17",
+    "delivery_date": "2026-03-10",
+    "due_date": "2026-03-31",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Pieper",
+      "street": "Zahnallee 7-7",
+      "postal_code": "17603",
+      "city": "Freising",
+      "country_code": "DE",
+      "vat_id": "DE811471045"
+    },
+    "customer": {
+      "name": "Westbrook Logistics GmbH",
+      "street": "Magrit-Henck-Straße 6387",
+      "postal_code": "04743",
+      "city": "Mellrichstadt",
+      "country_code": "DE",
+      "vat_id": "DE183740716"
+    },
+    "bank": {
+      "iban": "DE47990404049812263087",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Shipping labels A6 (1000)",
+        "quantity": "50",
+        "unit_price": "43.92",
+        "vat_rate": "19",
+        "net_amount": "2196.00"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "50",
+        "unit_price": "12.70",
+        "vat_rate": "19",
+        "net_amount": "635.00"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "2",
+        "unit_price": "95.10",
+        "vat_rate": "19",
+        "net_amount": "190.20"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "1",
+        "unit_price": "193.61",
+        "vat_rate": "19",
+        "net_amount": "193.61"
+      },
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "50",
+        "unit_price": "16.38",
+        "vat_rate": "19",
+        "net_amount": "819.00"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "2",
+        "unit_price": "19.71",
+        "vat_rate": "19",
+        "net_amount": "39.42"
+      }
+    ],
+    "net_total": "4073.23",
+    "vat_total": "773.91",
+    "gross_total": "4847.14"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "customer_mismatch",
+      "field": "customer"
+    }
+  ],
+  "duplicate_of": null
+}

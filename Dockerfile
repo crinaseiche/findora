@@ -2,7 +2,8 @@
 # Multi-stage image for Findora (T05).
 #   base    - Python 3.14 + uv + locked runtime dependencies + the findora package
 #   runtime - what `docker compose up` runs: no dev tools, non-root user
-#   dev     - runtime + dev dependency group (pytest, ruff) + tests, for CI-like test runs
+#   dev     - runtime + dev dependency group (pytest, ruff, faker, reportlab) + tests,
+#             invoice generator and gold dataset, for CI-like test runs
 
 FROM python:3.14-slim AS base
 
@@ -43,6 +44,9 @@ FROM base AS dev
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-editable
 COPY --chown=findora:findora tests ./tests
+# Invoice generator and gold dataset v1 (T07): dev image only.
+COPY --chown=findora:findora scripts ./scripts
+COPY --chown=findora:findora datasets ./datasets
 # Hook scripts are tested by the suite (tests/hooks, T06A); dev image only.
 COPY --chown=findora:findora .claude/hooks ./.claude/hooks
 # pytest writes .pytest_cache into /app; avoid re-owning (and copying) the venv.

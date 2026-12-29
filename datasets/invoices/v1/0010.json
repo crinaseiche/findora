@@ -1,0 +1,62 @@
+{
+  "document_id": "0010",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "FDG-2026-00306",
+    "issue_date": "2026-09-06",
+    "delivery_date": "2026-09-04",
+    "due_date": "2026-09-20",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Fröhlich Dörschner GmbH",
+      "street": "Abbas-Rosenow-Platz 15",
+      "postal_code": "39624",
+      "city": "Scheinfeld",
+      "country_code": "DE",
+      "vat_id": "DE750752911"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE25990404040253207296",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Shelf rack 2000x1000x500",
+        "quantity": "6",
+        "unit_price": "134.21",
+        "vat_rate": "19",
+        "net_amount": "805.26"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "10",
+        "unit_price": "165.88",
+        "vat_rate": "19",
+        "net_amount": "1658.80"
+      },
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "quantity": "10",
+        "unit_price": "21.47",
+        "vat_rate": "19",
+        "net_amount": "214.70"
+      }
+    ],
+    "net_total": "2678.76",
+    "vat_total": "508.96",
+    "gross_total": "3187.72"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

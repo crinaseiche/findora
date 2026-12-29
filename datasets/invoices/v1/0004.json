@@ -1,0 +1,83 @@
+{
+  "document_id": "0004",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "HGS-2026-00171",
+    "issue_date": "2026-03-02",
+    "delivery_date": "2026-02-25",
+    "due_date": "2026-04-01",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Hering Girschner Stiftung & Co. KG",
+      "street": "Christiane-Jacob-Weg 55-27",
+      "postal_code": "86252",
+      "city": "Lüdinghausen",
+      "country_code": "DE",
+      "vat_id": "DE381948213"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE21990202021599435267",
+      "bic": "BSPRDED1XXX",
+      "bank_name": "Beispielbank Rhein eG"
+    },
+    "line_items": [
+      {
+        "description": "Plastic storage bin 40 l",
+        "quantity": "20",
+        "unit_price": "11.07",
+        "vat_rate": "19",
+        "net_amount": "221.40"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "6",
+        "unit_price": "24.56",
+        "vat_rate": "19",
+        "net_amount": "147.36"
+      },
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "1",
+        "unit_price": "1.18",
+        "vat_rate": "19",
+        "net_amount": "1.18"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "4",
+        "unit_price": "351.21",
+        "vat_rate": "19",
+        "net_amount": "1404.84"
+      },
+      {
+        "description": "Shipping labels A6 (1000)",
+        "quantity": "10",
+        "unit_price": "26.08",
+        "vat_rate": "19",
+        "net_amount": "260.80"
+      },
+      {
+        "description": "Barcode label roll 100x50",
+        "quantity": "50",
+        "unit_price": "8.58",
+        "vat_rate": "19",
+        "net_amount": "429.00"
+      }
+    ],
+    "net_total": "2464.58",
+    "vat_total": "468.27",
+    "gross_total": "2932.85"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

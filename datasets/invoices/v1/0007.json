@@ -1,0 +1,62 @@
+{
+  "document_id": "0007",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "clean",
+  "gold": {
+    "invoice_number": "GGC-2026-00243",
+    "issue_date": "2026-07-11",
+    "delivery_date": "2026-07-08",
+    "due_date": "2026-07-25",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Geisel GmbH & Co. KG",
+      "street": "Etzlerallee 9-5",
+      "postal_code": "56321",
+      "city": "Duderstadt",
+      "country_code": "DE",
+      "vat_id": "DE975749117"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE08990404041469118510",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "20",
+        "unit_price": "4.77",
+        "vat_rate": "19",
+        "net_amount": "95.40"
+      },
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "20",
+        "unit_price": "144.01",
+        "vat_rate": "19",
+        "net_amount": "2880.20"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "50",
+        "unit_price": "353.08",
+        "vat_rate": "19",
+        "net_amount": "17654.00"
+      }
+    ],
+    "net_total": "20629.60",
+    "vat_total": "3919.62",
+    "gross_total": "24549.22"
+  },
+  "expected_issues": [],
+  "duplicate_of": null
+}

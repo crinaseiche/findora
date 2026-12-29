@@ -1,0 +1,74 @@
+{
+  "document_id": "0025",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "SAX-2026-00614",
+    "issue_date": "2026-10-12",
+    "delivery_date": null,
+    "due_date": "2026-10-26",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Staude AG",
+      "street": "Täschering 29-27",
+      "postal_code": "71049",
+      "city": "Güstrow",
+      "country_code": "DE",
+      "vat_id": "DE919093781"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE73990404047633139480",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Packing tape 50 mm x 66 m",
+        "quantity": "4",
+        "unit_price": "3.82",
+        "vat_rate": "19",
+        "net_amount": "15.28"
+      },
+      {
+        "description": "Hand pallet truck 2.5 t",
+        "quantity": "3",
+        "unit_price": "280.35",
+        "vat_rate": "19",
+        "net_amount": "841.05"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "6",
+        "unit_price": "19.81",
+        "vat_rate": "19",
+        "net_amount": "118.86"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "2",
+        "unit_price": "23.72",
+        "vat_rate": "19",
+        "net_amount": "47.44"
+      }
+    ],
+    "net_total": "1022.63",
+    "vat_total": "194.30",
+    "gross_total": "1216.93"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "required_field_missing",
+      "field": "delivery_date"
+    }
+  ],
+  "duplicate_of": null
+}

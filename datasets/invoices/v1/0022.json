@@ -1,0 +1,74 @@
+{
+  "document_id": "0022",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "PXX-2026-00545",
+    "issue_date": "2026-07-01",
+    "delivery_date": "2026-06-24",
+    "due_date": "2026-07-15",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Pieper",
+      "street": "Zahnallee 7-7",
+      "postal_code": "17603",
+      "city": "Freising",
+      "country_code": "DE",
+      "vat_id": "DE811471045"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE47990404049812263087",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Hand-held barcode scanner",
+        "quantity": "1",
+        "unit_price": "93.02",
+        "vat_rate": "19",
+        "net_amount": "93.02"
+      },
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "20",
+        "unit_price": "23.28",
+        "vat_rate": "19",
+        "net_amount": "465.60"
+      },
+      {
+        "description": "Euro pallet 1200x800",
+        "quantity": "4",
+        "unit_price": "24.53",
+        "vat_rate": "19",
+        "net_amount": "98.12"
+      },
+      {
+        "description": "Forklift battery service",
+        "quantity": "12",
+        "unit_price": "230.50",
+        "vat_rate": "19",
+        "net_amount": "2766.00"
+      }
+    ],
+    "net_total": "3447.74",
+    "vat_total": "655.07",
+    "gross_total": "4102.81"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "net_total_mismatch",
+      "field": "net_total"
+    }
+  ],
+  "duplicate_of": null
+}

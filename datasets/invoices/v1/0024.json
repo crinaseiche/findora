@@ -1,0 +1,81 @@
+{
+  "document_id": "0024",
+  "dataset_version": "v1",
+  "layout": "standard-v1",
+  "split": "seeded",
+  "gold": {
+    "invoice_number": "MEA-2026-00590",
+    "issue_date": "2026-03-29",
+    "delivery_date": "2026-03-22",
+    "due_date": "2026-04-12",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Mühle Eberhardt AG",
+      "street": "Naserstraße 2/3",
+      "postal_code": "54728",
+      "city": "Forst",
+      "country_code": "DE",
+      "vat_id": "DE523667121"
+    },
+    "customer": {
+      "name": "Nordvale Distribution GmbH",
+      "street": "Speicherweg 14",
+      "postal_code": "28197",
+      "city": "Bremen",
+      "country_code": "DE",
+      "vat_id": "DE318402567"
+    },
+    "bank": {
+      "iban": "DE53990404046658142303",
+      "bic": "BSPEDEB1XXX",
+      "bank_name": "Beispielbank Elbe eG"
+    },
+    "line_items": [
+      {
+        "description": "Pallet stretch film 500 mm",
+        "quantity": "50",
+        "unit_price": "17.77",
+        "vat_rate": "19",
+        "net_amount": "888.50"
+      },
+      {
+        "description": "Corrugated box 600x400x400",
+        "quantity": "25",
+        "unit_price": "1.62",
+        "vat_rate": "19",
+        "net_amount": "40.50"
+      },
+      {
+        "description": "Bubble wrap roll 1 m x 50 m",
+        "quantity": "5",
+        "unit_price": "19.85",
+        "vat_rate": "19",
+        "net_amount": "99.25"
+      },
+      {
+        "description": "Shelf rack 2000x1000x500",
+        "quantity": "12",
+        "unit_price": "150.36",
+        "vat_rate": "19",
+        "net_amount": "1804.32"
+      },
+      {
+        "description": "Thermal printer ribbon",
+        "quantity": "3",
+        "unit_price": "13.50",
+        "vat_rate": "19",
+        "net_amount": "40.50"
+      }
+    ],
+    "net_total": "2873.07",
+    "vat_total": "545.88",
+    "gross_total": "3428.95"
+  },
+  "expected_issues": [
+    {
+      "rule_id": "gross_total_mismatch",
+      "field": "gross_total"
+    }
+  ],
+  "duplicate_of": null
+}
