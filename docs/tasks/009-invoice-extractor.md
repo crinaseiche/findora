@@ -187,7 +187,10 @@ The upload endpoint and LangGraph (T13). Persistence of extraction runs (T12). V
 - **Decisions:** see *Implementation notes*.
 - **Quality gates:** ruff check ✔ · ruff format ✔ · pytest 587 passed, 7 skipped (DB tests without `FINDORA_TEST_DATABASE_URL`), 1 deselected (the live test). The 17 `langsmith` warnings were already there before the upgrade.
 - **Code review:** APPROVE, with one minor finding (fixed) and one nit (recorded as a known limitation). The work tree was unchanged after the review.
-- **QA:** OVERALL PASS. AC1–6 and AC8–9 PASS; AC7 was not verifiable at that time; it passed later (see *Live smoke test*). The work tree was unchanged after QA.
+- **QA:**
+  - **2026-12-10:** AC1–6 and AC8–9 PASS; AC7 not yet verifiable.
+  - **2026-12-29, first check:** FAIL on AC7, because the token counts were not recorded.
+  - **2026-12-29, final, at `57fdf99`:** OVERALL PASS, all nine criteria. The full suite then gave 703 passed, 7 skipped, 1 deselected.
 - **Open issues and skipped checks:**
   - **Gemini:** `finish_reason` mapping (see the review findings).
   - **Docker:** the Docker build was not re-run locally; the CI job builds it.
