@@ -7,10 +7,14 @@ importing the application never depends on local secrets.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+# LangChain `init_chat_model` provider names supported for invoice extraction.
+LlmProvider = Literal["anthropic", "google_genai"]
+# Anthropic `output_config.effort` levels.
+LlmEffort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 class Settings(BaseSettings):
@@ -34,7 +38,30 @@ class Settings(BaseSettings):
     # SecretStr because the URL contains the password.
     database_url: SecretStr | None = None
 
-    @field_validator("gemini_api_key", "gemini_model", "database_url", mode="before")
+    # Invoice extraction (T09, ADR-0002). Provider and model come only from here:
+    # there is no default model and no fallback. Optional so the app starts
+    # without them; building the extractor then raises ProviderNotConfiguredError.
+    findora_llm_provider: LlmProvider | None = None
+    findora_llm_model: str | None = None
+    findora_llm_timeout_s: float = Field(default=30, gt=0)
+    # Transport retries (429, 5xx, timeouts), done by the provider SDK with backoff.
+    findora_llm_max_retries: int = Field(default=2, ge=0, le=5)
+    # Bounds the worst-case output (and so cost) of one call, thinking included.
+    findora_llm_max_output_tokens: int = Field(default=4096, gt=0)
+    # Anthropic only. None means the model's default effort.
+    findora_llm_effort: LlmEffort | None = None
+    anthropic_api_key: SecretStr | None = None
+
+    @field_validator(
+        "gemini_api_key",
+        "gemini_model",
+        "database_url",
+        "findora_llm_provider",
+        "findora_llm_model",
+        "findora_llm_effort",
+        "anthropic_api_key",
+        mode="before",
+    )
     @classmethod
     def _empty_means_not_configured(cls, value: object) -> object:
         """`DATABASE_URL=` (empty) in .env means "not configured", not ""."""

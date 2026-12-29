@@ -19,7 +19,7 @@ It is a production-oriented AI engineering learning project. All data is public 
 
 ## Tech stack
 
-Python 3.14 · [uv](https://docs.astral.sh/uv/) · FastAPI · Pydantic / pydantic-settings · LangChain (Gemini) · SQLAlchemy 2.0 · Alembic · PostgreSQL 17 · pytest · Ruff · Docker Compose · GitHub Actions
+Python 3.14 · [uv](https://docs.astral.sh/uv/) · FastAPI · Pydantic / pydantic-settings · LangChain (Claude, Gemini) · SQLAlchemy 2.0 · Alembic · PostgreSQL 17 · pytest · Ruff · Docker Compose · GitHub Actions
 
 ## Quickstart
 
@@ -61,6 +61,8 @@ All settings come from environment variables or `.env`. Every application and Co
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | LLM provider for the legacy endpoint (optional) |
+| `FINDORA_LLM_PROVIDER`, `FINDORA_LLM_MODEL`, `ANTHROPIC_API_KEY` | Invoice extraction provider, model and key (no default, no fallback; ADR-0002) |
+| `FINDORA_LLM_TIMEOUT_S`, `FINDORA_LLM_MAX_RETRIES`, `FINDORA_LLM_MAX_OUTPUT_TOKENS`, `FINDORA_LLM_EFFORT` | Limits on every extraction call (defaults 30 s, 2 retries, 4096 tokens; effort is Anthropic only) |
 | `LOG_LEVEL` | Logging level (default `INFO`) |
 | `DATABASE_URL` | PostgreSQL connection (optional; `/health` reports `not_configured` without it) |
 | `POSTGRES_*`, `*_HOST_PORT` | Docker Compose database and ports |
@@ -94,6 +96,8 @@ The code uses a `src/` layout. The package is `findora`.
 - **`text_extraction/`:** the legacy LangChain structured-output feature. The model is injected, so tests use fakes.
 - **`invoices/`:** the invoice data model, the validation rule catalogue and identifier checks.
 - **`reading/`:** PDF to text (pypdf layout mode). Unsupported files are rejected before any LLM call.
+- **`llm/`:** builds the configured chat model (provider, model, timeout, retries) from settings.
+- **`invoice_extraction/`:** the invoice extractor. It covers the LLM-facing schema, the prompt, the mapper to the domain model, and token, latency and cost metering.
 - **`persistence/`:** SQLAlchemy models, repositories and Alembic migrations. It is the only code that talks SQL.
 
 Design decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md):

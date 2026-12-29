@@ -1,6 +1,6 @@
 # ADR-0002: LLM provider selection and API cost policy
 
-- **Status:** Accepted. Concrete model IDs are **pending verification in T09**.
+- **Status:** Accepted. Model IDs and prices verified on 2026-12-10 (T09); see *Verified models*.
 - **Date:** 2026-12-09
 - **Task:** T01 (policy). T09 and T10 implement it.
 
@@ -50,6 +50,29 @@
 - Development and evaluation use only synthetic documents.
 - API keys live only in `.env`, which is gitignored. `.env.example` lists variable names with empty values. Secrets are never committed.
 
+## Verified models (T09, checked 2026-12-10)
+
+Sources, all official Anthropic documentation:
+- Pricing: https://platform.claude.com/docs/en/about-claude/pricing
+- Models overview: https://platform.claude.com/docs/en/about-claude/models/overview
+- Rate limits: https://platform.claude.com/docs/en/api/rate-limits
+- Structured outputs: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+
+| Model | API ID | Input / output, USD per 1M tokens | Notes |
+|---|---|---|---|
+| Claude Haiku 5.5 | `claude-haiku-5-5` | 0.10 / 0.50 for prompts up to 100,000 tokens; 0.50 / 2.50 above | Positioned for extraction and other high-volume tasks; fastest. Adaptive thinking, default effort `medium`. |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | 2 / 10 | Default effort `high`. |
+| Claude Opus 5.5 | `claude-opus-5-5` | 4 / 20 | Default effort `medium`. |
+
+- All three support structured outputs (`output_config.format`), have a 1M-token context window, and retire no sooner than autumn 2027.
+- Structured-output schemas may have at most 24 optional and 16 union-typed properties per request.
+- Start-tier rate limits for each model are 4,000 requests per minute, far above our needs. The Start-tier monthly spend cap is $500. New organisations may start on a lower Evaluation tier.
+- Thinking tokens are billed as output tokens. Haiku 5.5 rejects `temperature`, `top_p` and `top_k`.
+
+**Owner decision (2026-12-10):** Claude Haiku 5.5 for the T09 smoke test and the T10 baseline, at effort `low`. This follows the "cheapest model that passes the smoke test" rule above. A more capable model is only considered with measured results (T27).
+
+The price table lives in `src/findora/invoice_extraction/pricing.py`, with the source URL and the date for each entry. Gemini has no verified price entry, so its cost estimate is `None`.
+
 ## Alternatives considered
 
 | Option | Pros | Cons |
@@ -61,6 +84,6 @@
 
 ## Consequences
 
-- T09 adds `langchain` (for `init_chat_model`) and `langchain-anthropic`.
+- T09 adds `langchain` (for `init_chat_model`, which brings `langgraph`, used from T13) and `langchain-anthropic`. `langchain-anthropic` 1.9 needs `langchain-core` 1.9, so the core library behind the legacy Gemini endpoint was upgraded too (1.8.4 → 1.9.3, owner-approved).
 - Evaluation results always record provider, model, prompt version, strategy, dataset version and git SHA.
 - The cost-per-1,000-pages figure is reported as **estimated** unless billing data is available.

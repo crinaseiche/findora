@@ -57,6 +57,12 @@ Copy `.env.example` to `.env`.
 
 - **How settings are read:** `findora.config.Settings` (pydantic-settings) reads environment variables and `.env`. Settings are created lazily through `get_settings()`, never at import time.
 - **Variables:** `GEMINI_API_KEY` (a `SecretStr`), `GEMINI_MODEL`, `LOG_LEVEL` and `DATABASE_URL` (a `SecretStr`, optional).
+- **Invoice extraction variables (T09):**
+  - `FINDORA_LLM_PROVIDER` (`anthropic` or `google_genai`) and `FINDORA_LLM_MODEL`. There is no default and no fallback.
+  - `ANTHROPIC_API_KEY` (a `SecretStr`). Gemini reuses `GEMINI_API_KEY`.
+  - `FINDORA_LLM_TIMEOUT_S` (30), `FINDORA_LLM_MAX_RETRIES` (2), `FINDORA_LLM_MAX_OUTPUT_TOKENS` (4096).
+  - `FINDORA_LLM_EFFORT` (Anthropic only; the owner chose `low`).
+  - The approved model is `claude-haiku-5-5` (ADR-0002).
 - **Compose and test variables:** `POSTGRES_*`, `*_HOST_PORT`, `FINDORA_TEST_DATABASE_URL` and `FINDORA_REQUIRE_DB_TESTS` are documented in `.env.example`.
   - Only `DATABASE_URL` goes through `Settings`; the test variables are read by `tests/db/conftest.py`.
   - `Settings` ignores unknown variables and treats empty optional values as not configured.
@@ -98,6 +104,15 @@ Copy `.env.example` to `.env`.
   - It uses pypdf in layout mode, with the alignment spaces squeezed to two-space column gaps.
   - It raises `NotAPdfError`, `EncryptedPdfError`, `TooManyPagesError` (more than 1 page) or `NoTextLayerError` before any LLM call.
   - `scripts/compare_pdf_readers.py` re-runs the comparison; pdfplumber is dev-only.
+- **`findora/llm/factory.py`:** `build_chat_model(settings)` uses `init_chat_model`, with the explicit key, timeout, retries, output-token cap and effort. A missing provider, model or key raises `ProviderNotConfiguredError`.
+- **`findora/invoice_extraction/`:** the Extract step (T09). It has no endpoint until T13.
+  - `schema.py`: `ExtractedInvoice`, the LLM-facing schema, in which every field is a required string (`""` = not on the document). Its descriptions are part of the prompt.
+  - `prompts.py`: `PROMPT_VERSION`. Bump it when the prompt or a schema description changes.
+  - `mapper.py`: converts the schema to the domain `Invoice`. It reports `missing_fields` and `invalid_values` (kept verbatim) separately and never guesses.
+  - `service.py`: `InvoiceExtractor` and `build_invoice_extractor(settings)`, which uses native structured output (`method="json_schema"`, `include_raw=True`).
+    - It returns `InvoiceExtraction` (the invoice, missing and invalid fields, raw output and `Metering`).
+    - Unusable output (a refusal, `max_tokens`, a parse failure) raises `UnusableExtractionError`, which carries the metering.
+  - `pricing.py`: the dated price table, with its sources. An unknown model gets no estimate.
 - **`datasets/invoices/v1/`:** 20 clean and 12 error-seeded invoices (PDF and gold JSON), plus `manifest.json` with hashes and the `smoke`, `clean` and `seeded` splits.
 - **`findora/logging_config.py`:** logging setup for the `findora` logger. Never log request text or secrets.
 
