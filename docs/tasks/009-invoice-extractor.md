@@ -1,6 +1,6 @@
 # T09: Invoice schema and LangChain extractor (Gemini and Claude, cost metering)
 
-- **Status:** in progress (AC7: the token counts of the live smoke test are not recorded)
+- **Status:** done
 - **Batch:** 2
 - **Related ADRs:** [0002](../adr/0002-llm-provider-and-cost-policy.md), which this task completes with the verified model IDs
 - **Product requirements:** [R3, R4, R11, R15](../PRODUCT_VISION.md)
@@ -176,11 +176,8 @@ The upload endpoint and LangGraph (T13). Persistence of extraction runs (T12). V
 - **The live test** reads credentials from the repository's env file through `Settings`. The autouse isolation fixture removes the LLM variables from the process environment for every test.
 
 ## Completion report
-
-## Completion report
-- **Status:** in progress. Everything passes except one part of AC7. On 2026-12-29 the owner ran the live smoke test (invoice 0001, `claude-haiku-5-5`, effort `low`) at an estimated cost of $0.0007048. The test passed. AC7 also asks for the token counts, which were not reported.
-  - **Derived, not observed:** the baseline run used 3,213 input tokens for the same invoice, model, prompt and effort. With that input, the reported cost corresponds to exactly 767 output tokens.
-  - To close AC7, the owner supplies the counts from the test output, or accepts the derived ones.
+- **Status:** done
+- **Live smoke test (AC7), run by the owner on 2026-12-29:** passed. Invoice 0001, `claude-haiku-5-5`, effort `low`: 3,213 input tokens, 767 output tokens, latency 7,163 ms, estimated cost $0.0007048. The owner confirmed the figures from the terminal output.
 - **Changed files:**
   - Code: `src/findora/config.py`, `src/findora/llm/`, `src/findora/invoice_extraction/` (schema, prompts, mapper, pricing, metering, errors, service)
   - Tests: `tests/conftest.py`, `tests/test_config.py`, `tests/llm/`, `tests/invoice_extraction/`, `tests/live/`
@@ -190,7 +187,7 @@ The upload endpoint and LangGraph (T13). Persistence of extraction runs (T12). V
 - **Decisions:** see *Implementation notes*.
 - **Quality gates:** ruff check ✔ · ruff format ✔ · pytest 587 passed, 7 skipped (DB tests without `FINDORA_TEST_DATABASE_URL`), 1 deselected (the live test). The 17 `langsmith` warnings were already there before the upgrade.
 - **Code review:** APPROVE, with one minor finding (fixed) and one nit (recorded as a known limitation). The work tree was unchanged after the review.
-- **QA:** OVERALL PASS. AC1–6 and AC8–9 PASS; AC7 was not verifiable at that time; it passed later for the test result and cost (see *Status*). The work tree was unchanged after QA.
+- **QA:** OVERALL PASS. AC1–6 and AC8–9 PASS; AC7 was not verifiable at that time; it passed later (see *Live smoke test*). The work tree was unchanged after QA.
 - **Open issues and skipped checks:**
   - **Gemini:** `finish_reason` mapping (see the review findings).
   - **Docker:** the Docker build was not re-run locally; the CI job builds it.

@@ -11,9 +11,9 @@ It is a production-oriented AI engineering learning project. All data is public 
 
 | | |
 |---|---|
-| **In review (Batch 2: extraction baseline)** | Synthetic invoice dataset; PDF reading; LLM extraction with Claude Haiku 5.5; an evaluation harness and a first baseline |
+| **Done (Batch 2: extraction baseline)** | Synthetic invoice dataset; PDF reading; LLM extraction with Claude Haiku 5.5; an evaluation harness and a first baseline |
 | **Done (Batch 1: foundation)** | Package layout and typed settings; characterization tests; CI; Docker Compose with PostgreSQL 17; SQLAlchemy 2.0 + Alembic database layer; a guarded agentic development harness |
-| **Next (Stage 1)** | Validation rules, a LangGraph workflow, a review UI and harder evaluation data |
+| **Next (Stage 1)** | Evaluation data with absent fields, validation rules, a LangGraph workflow and a review UI |
 | **Later (not approved)** | Email ingestion, ERP integration, more document types, dashboards and reporting, and a RAG business assistant (Stage 2). These are roadmap only |
 
 **Invoice extraction works as a component, but has no API endpoint yet.** Today the API offers a health check and a legacy free-text extraction endpoint. See [`ROADMAP.md`](ROADMAP.md) for batches and task status.

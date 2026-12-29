@@ -47,7 +47,7 @@ Approved on 2026-12-09 for T07 and T08. The owner reviews the results before T09
 |---|---|---|---|
 | T07 | Synthetic invoice generator v1 (Faker + ReportLab) and gold dataset v1 | [007](docs/tasks/007-synthetic-invoice-generator.md) | done |
 | T08 | PDF reading: pdfplumber compared with pypdf (ADR-0006) | [008](docs/tasks/008-pdf-reading.md) | done |
-| T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | [009](docs/tasks/009-invoice-extractor.md) | in progress |
+| T09 | Invoice schema and LangChain extractor (Gemini + Claude, cost metering) | [009](docs/tasks/009-invoice-extractor.md) | done |
 | T10 | Evaluation harness v0 and baseline (budget limits, pre-flight estimate) | [010](docs/tasks/010-evaluation-harness.md) | done |
 
 Scope notes from the product vision:
@@ -64,6 +64,7 @@ Scope notes from the product vision:
 | T13 | LangGraph workflow v1 and the upload endpoint | planned |
 
 Scope notes from the product vision:
+- **First step, before T11** (approved on 2026-12-29, not started): a small dataset version with absent fields, to measure hallucination. See the [T10 analysis](docs/tasks/010-evaluation-harness.md#baseline-analysis-2026-12-29).
 - **T11:** validation is a pure function, independent of the graph, so the review API can run it again. Every issue has a severity: `error` (critical, blocks approval) or `warning` (can be overridden with a reason). The rules include arithmetic, required fields, dates, the IBAN checksum, the VAT ID format, "the customer is Nordvale", confirmed duplicates (`error`) and potential duplicates (`warning`) (R5, R6).
 - **T12:** stores the invoice status (`pending_review` → `approved` | `rejected`), the correction history and the review decisions (approval, rejection, warning overrides), each with reviewer, time and reason (R11).
 - **T13:** the workflow ends in `pending_review`. It never approves an invoice itself (R7).

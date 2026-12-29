@@ -172,15 +172,15 @@ The request rebuild and the regex parser below were one-off checks. Their script
 - **238 of the 850 values (28%) never vary:** the customer block, currency, supplier country and VAT rate.
 - **The baseline is saturated.** It can reveal a regression, but not an improvement.
 - **The sample is small.** With 0 failures in 20 documents, the 95% upper bound for the document error rate is still about 14%, and that holds only for this layout.
-- **One run per document.** Run-to-run variation was not measured.
+- **One run per document.** Run-to-run variation was not measured. One hint: for invoice 0001, the smoke test took 7.2 s and 767 output tokens, and the baseline 3.4 s and 787. The baseline maximum of 4.7 s is therefore not an upper bound for latency.
 
-**Recommendation: add a small split with absent fields** (proposed, not approved or implemented).
+**Recommendation: add a small split with absent fields** (approved by the owner on 2026-12-29 as the first step of Batch 3; not implemented).
 - **Why:** an invented delivery date or VAT ID would pass the required-field check in T11 unnoticed. The only case today is seeded invoice 0025, with one absent field.
 - **What:** about 10 invoices with 3 absent fields each, so about 30 opportunities. With 0 hallucinations in 30, the 95% upper bound is about 10%.
 - **Fields:** delivery date, due date, BIC, bank name, supplier VAT ID and customer VAT ID. Include tempting cases, such as an absent delivery date next to an invoice date, or "payment within 14 days" instead of a due date.
 - **How:** a separate dataset version, so v1 stays byte-identical. The generator already leaves out fields that are `None`; the payment-terms text needs a small layout change.
 - **Cost:** about $0.01 per run.
-- **When:** before or together with T11. New layouts (T22) remain the next priority for accuracy.
+- **When:** before T11. New layouts (T22) remain the next priority for accuracy.
 
 ## Completion report
 - **Status:** done
