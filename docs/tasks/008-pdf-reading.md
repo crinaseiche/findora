@@ -1,6 +1,6 @@
 # T08: PDF reading (pdfplumber compared with pypdf, ADR-0006)
 
-- **Status:** done-pending-push
+- **Status:** done
 - **Batch:** 2
 - **Related ADRs:** 0006 (new, written in this task)
 - **Product requirements:** [R1, R4](../PRODUCT_VISION.md)
@@ -121,7 +121,7 @@ OCR and scanned PDFs (T26). Multi-page invoices (T23). The upload endpoint and f
 - **Fixtures:** the error-case PDFs (two-page, blank, encrypted) are drawn with ReportLab in `tests/reading/conftest.py`. A truncated copy of a dataset PDF covers corrupt input.
 
 ## Completion report
-- **Status:** done-pending-push. Everything is verified locally. The remote CI run is pending, because it needs an approved push and a PR.
+- **Status:** done. Everything is verified locally, and remote CI is green (PR #3, `8d9e5f8`).
 - **Changed files:**
   - **Reader:** `src/findora/reading/{__init__,errors,reader}.py`
   - **Comparison script:** `scripts/compare_pdf_readers.py`

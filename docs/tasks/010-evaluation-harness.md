@@ -1,6 +1,6 @@
 # T10: Evaluation harness v0 and baseline (budget limits, pre-flight estimate)
 
-- **Status:** in progress (final QA verdict and CI pending)
+- **Status:** done
 - **Batch:** 2
 - **Related ADRs:** [0002](../adr/0002-llm-provider-and-cost-policy.md)
 - **Product requirements:** [R13, R14, R15](../PRODUCT_VISION.md)
@@ -183,7 +183,7 @@ The request rebuild and the regex parser below were one-off checks. Their script
 - **When:** before or together with T11. New layouts (T22) remain the next priority for accuracy.
 
 ## Completion report
-- **Status:** in progress (final QA verdict and CI pending)
+- **Status:** done
 - **Changed files:** `src/findora/evals/`, `tests/evals/`, `evals/results/` (the baseline), `src/findora/invoice_extraction/pricing.py` (price check date), ADR-0002, README.md, CLAUDE.md, ROADMAP.md, this spec
 - **Key code path:** `run.main` → `load_dataset` → `read_pdf` and `estimate_call_cost` → `preflight` → `run_evaluation` → `score_document` → `build_report` → `write_report`
 - **Decisions:** see *Implementation notes*
@@ -191,4 +191,6 @@ The request rebuild and the regex parser below were one-off checks. Their script
 - **Code review:** harness: APPROVE; 5 minor findings and 2 nits, all fixed.
 - **Second review (tests and analysis added after the baseline):** APPROVE; 4 minor findings and 1 nit, all about documentation. All are fixed: the simulated answer is described as such, the one-off checks are labelled, the README matches the status of T09, the recommendation is consistent, and this verdict is recorded.
 - **QA, first round:** no defect found. Two claims had no test: that the estimate is printed before the first call, and the default caps. Both now have one.
-- **Commits:** `02a55d9` (harness) and the commit that adds this report
+- **QA, final:** OVERALL PASS at `8d9e5f8`, all seven criteria
+- **Remote CI:** both jobs green on `8d9e5f8`
+- **Commits:** `02a55d9` (harness), `8d9e5f8` (baseline and analysis)

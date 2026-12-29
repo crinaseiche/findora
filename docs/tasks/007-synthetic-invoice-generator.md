@@ -1,6 +1,6 @@
 # T07: Synthetic invoice generator v1 and gold dataset v1
 
-- **Status:** done-pending-push
+- **Status:** done
 - **Batch:** 2
 - **Related ADRs:** [0001](../adr/0001-two-stage-scope-invoices-first.md), [0002](../adr/0002-llm-provider-and-cost-policy.md)
 - **Product requirements:** [R1, R3, R5, R6, R13, R14](../PRODUCT_VISION.md)
@@ -171,7 +171,7 @@ Validation rule implementation (T11). Other layouts, discounts, multiple VAT rat
 - **Docker:** the dev stage copies `scripts/` and `datasets/`, and `.dockerignore` lets `scripts/invoice_generator/` through. The runtime stage still copies only `src/`.
 
 ## Completion report
-- **Status:** done-pending-push. Everything is verified locally. The remote CI run is pending, because it needs an approved push and a PR.
+- **Status:** done. Everything is verified locally, and remote CI is green (PR #3, `8d9e5f8`).
 - **Changed files:**
   - **Domain:** `src/findora/invoices/{__init__,models,rules,identifiers,company}.py`
   - **Generator:** `scripts/__init__.py`, `scripts/invoice_generator/{__init__,__main__,data,layout,dataset}.py`
