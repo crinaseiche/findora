@@ -11,11 +11,24 @@ It is a production-oriented AI engineering learning project. All data is public 
 
 | | |
 |---|---|
+| **In review (Batch 2: extraction baseline)** | Synthetic invoice dataset; PDF reading; LLM extraction with Claude Haiku 5.5; an evaluation harness and a first baseline |
 | **Done (Batch 1: foundation)** | Package layout and typed settings; characterization tests; CI; Docker Compose with PostgreSQL 17; SQLAlchemy 2.0 + Alembic database layer; a guarded agentic development harness |
-| **Next (Stage 1)** | Synthetic invoice dataset, PDF reading, LLM extraction, validation rules, a LangGraph workflow, a review UI and evaluations |
+| **Next (Stage 1)** | Validation rules, a LangGraph workflow, a review UI and harder evaluation data |
 | **Later (not approved)** | Email ingestion, ERP integration, more document types, dashboards and reporting, and a RAG business assistant (Stage 2). These are roadmap only |
 
-**Invoice extraction is not implemented yet.** Today the API offers a health check and a legacy free-text extraction endpoint. See [`ROADMAP.md`](ROADMAP.md) for batches and task status.
+**Invoice extraction works as a component, but has no API endpoint yet.** Today the API offers a health check and a legacy free-text extraction endpoint. See [`ROADMAP.md`](ROADMAP.md) for batches and task status.
+
+### Baseline (2026-12-29)
+
+Claude Haiku 5.5 at effort `low`, on 20 clean synthetic invoices ([report](evals/results/20261229T161729Z_claude-haiku-5-5.md)):
+
+| Metric | Result |
+|---|---|
+| Field accuracy and completeness | 850/850 values |
+| LLM latency, p50 / max | 2.8 s / 4.7 s |
+| Estimated cost per 1,000 pages | $0.65 |
+
+**This shows that the pipeline works, not that extraction is solved.** All invoices share one layout, and a throwaway regex parser (not in the repository) written for that layout also scores 850/850. No field is missing from these invoices, so hallucination is not measured. See the [analysis](docs/tasks/010-evaluation-harness.md#baseline-analysis-2026-12-29).
 
 ## Tech stack
 

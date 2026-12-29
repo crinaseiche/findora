@@ -1,0 +1,2016 @@
+{
+  "metadata": {
+    "started_at": "2026-12-29T16:17:29+00:00",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "max_output_tokens": 4096,
+    "prompt_version": "invoice-v1",
+    "price_table_version": "2026-12-29",
+    "dataset_version": "v1",
+    "split": "clean",
+    "layouts": "standard-v1",
+    "reader": "pypdf-layout 7.1.1",
+    "git_sha": "02a55d91cd127c79a5f5a083222f97fd9cc08db3",
+    "git_dirty": false,
+    "max_docs": 20,
+    "max_calls": 20,
+    "max_cost_usd": "0.45",
+    "partial": false,
+    "stop_reason": null
+  },
+  "totals": {
+    "documents": 20,
+    "failed_documents": 0,
+    "exact_match_documents": 20,
+    "line_count_mismatches": 0,
+    "fields": {
+      "gold_values": 850,
+      "correct": 850,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "latency_ms_p50": 2815.3667940059677,
+    "latency_ms_max": 4713.875393033959,
+    "read_ms_p50": 3.7893724511377513,
+    "input_tokens": 64662,
+    "output_tokens": 13123,
+    "preflight_estimate_usd": "0.0513870",
+    "estimated_cost_usd": "0.0130277",
+    "estimated_cost_per_1000_pages_usd": "0.651385000"
+  },
+  "fields": {
+    "invoice_number": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "issue_date": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "delivery_date": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "due_date": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "currency": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.name": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.street": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.postal_code": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.city": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.country_code": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "supplier.vat_id": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.name": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.street": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.postal_code": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.city": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.country_code": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "customer.vat_id": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "bank.iban": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "bank.bic": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "bank.bank_name": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "line_items[].description": {
+      "gold_values": 78,
+      "correct": 78,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "line_items[].quantity": {
+      "gold_values": 78,
+      "correct": 78,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "line_items[].unit_price": {
+      "gold_values": 78,
+      "correct": 78,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "line_items[].vat_rate": {
+      "gold_values": 78,
+      "correct": 78,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "line_items[].net_amount": {
+      "gold_values": 78,
+      "correct": 78,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "net_total": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "vat_total": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    },
+    "gross_total": {
+      "gold_values": 20,
+      "correct": 20,
+      "wrong": 0,
+      "missing": 0,
+      "hallucinated": 0,
+      "absent_in_gold": 0,
+      "accuracy": 1.0,
+      "completeness": 1.0
+    }
+  },
+  "documents": [
+    {
+      "document_id": "0001",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 3,
+      "extracted_line_count": 3,
+      "fields": {
+        "gold_values": 38,
+        "correct": 38,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 24.223017040640116,
+      "latency_ms": 3398.7381699262187,
+      "input_tokens": 3213,
+      "output_tokens": 787,
+      "estimated_cost_usd": "0.0007148",
+      "extracted": {
+        "invoice_number": "FKK-2026-00101",
+        "issue_date": "2026-09-10",
+        "delivery_date": "2026-09-05",
+        "due_date": "2026-09-24",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Flantz Kroker KGaA",
+          "street": "Marianne-Reising-Gasse 99/40",
+          "postal_code": "16613",
+          "city": "Querfurt",
+          "country_code": "DE",
+          "vat_id": "DE626018158"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE69990101010922121676",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Euro pallet 1200x800",
+            "quantity": "3",
+            "unit_price": "22.58",
+            "vat_rate": "19",
+            "net_amount": "67.74"
+          },
+          {
+            "description": "Shipping labels A6 (1000)",
+            "quantity": "20",
+            "unit_price": "35.12",
+            "vat_rate": "19",
+            "net_amount": "702.40"
+          },
+          {
+            "description": "Pallet stretch film 500 mm",
+            "quantity": "25",
+            "unit_price": "23.59",
+            "vat_rate": "19",
+            "net_amount": "589.75"
+          }
+        ],
+        "net_total": "1359.89",
+        "vat_total": "258.38",
+        "gross_total": "1618.27"
+      }
+    },
+    {
+      "document_id": "0002",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 1,
+      "extracted_line_count": 1,
+      "fields": {
+        "gold_values": 28,
+        "correct": 28,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.1883319607004523,
+      "latency_ms": 4493.640218977816,
+      "input_tokens": 3148,
+      "output_tokens": 365,
+      "estimated_cost_usd": "0.0004973",
+      "extracted": {
+        "invoice_number": "BRA-2026-00134",
+        "issue_date": "2026-11-17",
+        "delivery_date": "2026-11-11",
+        "due_date": "2026-12-17",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Bonbach Rosemann AG",
+          "street": "Cilli-Sauer-Straße 3",
+          "postal_code": "82462",
+          "city": "Riesa",
+          "country_code": "DE",
+          "vat_id": "DE266131861"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE55990101019548738649",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "50",
+            "unit_price": "8.72",
+            "vat_rate": "19",
+            "net_amount": "436.00"
+          }
+        ],
+        "net_total": "436.00",
+        "vat_total": "82.84",
+        "gross_total": "518.84"
+      }
+    },
+    {
+      "document_id": "0003",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 2,
+      "extracted_line_count": 2,
+      "fields": {
+        "gold_values": 33,
+        "correct": 33,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.047709004022181,
+      "latency_ms": 1882.6179190073162,
+      "input_tokens": 3189,
+      "output_tokens": 434,
+      "estimated_cost_usd": "0.0005359",
+      "extracted": {
+        "invoice_number": "RSA-2026-00160",
+        "issue_date": "2026-07-25",
+        "delivery_date": "2026-07-22",
+        "due_date": "2026-08-24",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Römer Stoll AG & Co. KGaA",
+          "street": "Pero-Dietz-Weg 19",
+          "postal_code": "78657",
+          "city": "Karlsruhe",
+          "country_code": "DE",
+          "vat_id": "DE199603084"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE16990202025538829718",
+          "bic": "BSPRDED1XXX",
+          "bank_name": "Beispielbank Rhein eG"
+        },
+        "line_items": [
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "10",
+            "unit_price": "3.63",
+            "vat_rate": "19",
+            "net_amount": "36.30"
+          },
+          {
+            "description": "Bubble wrap roll 1 m x 50 m",
+            "quantity": "4",
+            "unit_price": "20.75",
+            "vat_rate": "19",
+            "net_amount": "83.00"
+          }
+        ],
+        "net_total": "119.30",
+        "vat_total": "22.67",
+        "gross_total": "141.97"
+      }
+    },
+    {
+      "document_id": "0004",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 6,
+      "extracted_line_count": 6,
+      "fields": {
+        "gold_values": 53,
+        "correct": 53,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 4.799503018148243,
+      "latency_ms": 2444.6709640324116,
+      "input_tokens": 3303,
+      "output_tokens": 654,
+      "estimated_cost_usd": "0.0006573",
+      "extracted": {
+        "invoice_number": "HGS-2026-00171",
+        "issue_date": "2026-03-02",
+        "delivery_date": "2026-02-25",
+        "due_date": "2026-04-01",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Hering Girschner Stiftung & Co. KG",
+          "street": "Christiane-Jacob-Weg 55-27",
+          "postal_code": "86252",
+          "city": "Lüdinghausen",
+          "country_code": "DE",
+          "vat_id": "DE381948213"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE21990202021599435267",
+          "bic": "BSPRDED1XXX",
+          "bank_name": "Beispielbank Rhein eG"
+        },
+        "line_items": [
+          {
+            "description": "Plastic storage bin 40 l",
+            "quantity": "20",
+            "unit_price": "11.07",
+            "vat_rate": "19",
+            "net_amount": "221.40"
+          },
+          {
+            "description": "Pallet stretch film 500 mm",
+            "quantity": "6",
+            "unit_price": "24.56",
+            "vat_rate": "19",
+            "net_amount": "147.36"
+          },
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "1",
+            "unit_price": "1.18",
+            "vat_rate": "19",
+            "net_amount": "1.18"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "4",
+            "unit_price": "351.21",
+            "vat_rate": "19",
+            "net_amount": "1404.84"
+          },
+          {
+            "description": "Shipping labels A6 (1000)",
+            "quantity": "10",
+            "unit_price": "26.08",
+            "vat_rate": "19",
+            "net_amount": "260.80"
+          },
+          {
+            "description": "Barcode label roll 100x50",
+            "quantity": "50",
+            "unit_price": "8.58",
+            "vat_rate": "19",
+            "net_amount": "429.00"
+          }
+        ],
+        "net_total": "2464.58",
+        "vat_total": "468.27",
+        "gross_total": "2932.85"
+      }
+    },
+    {
+      "document_id": "0005",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 2,
+      "extracted_line_count": 2,
+      "fields": {
+        "gold_values": 33,
+        "correct": 33,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.2304569613188505,
+      "latency_ms": 4338.396264007315,
+      "input_tokens": 3164,
+      "output_tokens": 407,
+      "estimated_cost_usd": "0.0005199",
+      "extracted": {
+        "invoice_number": "SAX-2026-00202",
+        "issue_date": "2026-03-08",
+        "delivery_date": "2026-03-07",
+        "due_date": "2026-03-22",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Staude AG",
+          "street": "Täschering 29-27",
+          "postal_code": "71049",
+          "city": "Güstrow",
+          "country_code": "DE",
+          "vat_id": "DE919093781"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE73990404047633139480",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Forklift battery service",
+            "quantity": "12",
+            "unit_price": "307.41",
+            "vat_rate": "19",
+            "net_amount": "3688.92"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "12",
+            "unit_price": "6.19",
+            "vat_rate": "19",
+            "net_amount": "74.28"
+          }
+        ],
+        "net_total": "3763.20",
+        "vat_total": "715.01",
+        "gross_total": "4478.21"
+      }
+    },
+    {
+      "document_id": "0006",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 5,
+      "extracted_line_count": 5,
+      "fields": {
+        "gold_values": 48,
+        "correct": 48,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.9234269643202424,
+      "latency_ms": 3749.826767016202,
+      "input_tokens": 3250,
+      "output_tokens": 1004,
+      "estimated_cost_usd": "0.000827",
+      "extracted": {
+        "invoice_number": "KXX-2026-00209",
+        "issue_date": "2026-06-29",
+        "delivery_date": "2026-06-28",
+        "due_date": "2026-07-29",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Krause",
+          "street": "Theda-Misicher-Ring 891",
+          "postal_code": "34236",
+          "city": "Nordhausen",
+          "country_code": "DE",
+          "vat_id": "DE897543239"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE90990101016762098351",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "1",
+            "unit_price": "5.10",
+            "vat_rate": "19",
+            "net_amount": "5.10"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "20",
+            "unit_price": "268.53",
+            "vat_rate": "19",
+            "net_amount": "5370.60"
+          },
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "3",
+            "unit_price": "53.26",
+            "vat_rate": "19",
+            "net_amount": "159.78"
+          },
+          {
+            "description": "Barcode label roll 100x50",
+            "quantity": "20",
+            "unit_price": "6.27",
+            "vat_rate": "19",
+            "net_amount": "125.40"
+          },
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "20",
+            "unit_price": "14.10",
+            "vat_rate": "19",
+            "net_amount": "282.00"
+          }
+        ],
+        "net_total": "5942.88",
+        "vat_total": "1129.15",
+        "gross_total": "7072.03"
+      }
+    },
+    {
+      "document_id": "0007",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 3,
+      "extracted_line_count": 3,
+      "fields": {
+        "gold_values": 38,
+        "correct": 38,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.6689239786937833,
+      "latency_ms": 2014.6197519497946,
+      "input_tokens": 3221,
+      "output_tokens": 488,
+      "estimated_cost_usd": "0.0005661",
+      "extracted": {
+        "invoice_number": "GGC-2026-00243",
+        "issue_date": "2026-07-11",
+        "delivery_date": "2026-07-08",
+        "due_date": "2026-07-25",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Geisel GmbH & Co. KG",
+          "street": "Etzlerallee 9-5",
+          "postal_code": "56321",
+          "city": "Duderstadt",
+          "country_code": "DE",
+          "vat_id": "DE975749117"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE08990404041469118510",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "20",
+            "unit_price": "4.77",
+            "vat_rate": "19",
+            "net_amount": "95.40"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "20",
+            "unit_price": "144.01",
+            "vat_rate": "19",
+            "net_amount": "2880.20"
+          },
+          {
+            "description": "Hand pallet truck 2.5 t",
+            "quantity": "50",
+            "unit_price": "353.08",
+            "vat_rate": "19",
+            "net_amount": "17654.00"
+          }
+        ],
+        "net_total": "20629.60",
+        "vat_total": "3919.62",
+        "gross_total": "24549.22"
+      }
+    },
+    {
+      "document_id": "0008",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 4,
+      "extracted_line_count": 4,
+      "fields": {
+        "gold_values": 43,
+        "correct": 43,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.8275219267234206,
+      "latency_ms": 3765.4833790147677,
+      "input_tokens": 3228,
+      "output_tokens": 922,
+      "estimated_cost_usd": "0.0007838",
+      "extracted": {
+        "invoice_number": "SGX-2026-00269",
+        "issue_date": "2026-05-01",
+        "delivery_date": "2026-04-24",
+        "due_date": "2026-05-31",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Sorgatz GbR",
+          "street": "Schachtplatz 5/1",
+          "postal_code": "68599",
+          "city": "Cuxhaven",
+          "country_code": "DE",
+          "vat_id": "DE860189559"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE27990303036847766477",
+          "bic": "MUSSDEM1XXX",
+          "bank_name": "Musterbank Süd AG"
+        },
+        "line_items": [
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "1",
+            "unit_price": "8.57",
+            "vat_rate": "19",
+            "net_amount": "8.57"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "5",
+            "unit_price": "7.83",
+            "vat_rate": "19",
+            "net_amount": "39.15"
+          },
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "5",
+            "unit_price": "2.99",
+            "vat_rate": "19",
+            "net_amount": "14.95"
+          },
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "25",
+            "unit_price": "39.10",
+            "vat_rate": "19",
+            "net_amount": "977.50"
+          }
+        ],
+        "net_total": "1040.17",
+        "vat_total": "197.63",
+        "gross_total": "1237.80"
+      }
+    },
+    {
+      "document_id": "0009",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 4,
+      "extracted_line_count": 4,
+      "fields": {
+        "gold_values": 43,
+        "correct": 43,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.751222975552082,
+      "latency_ms": 2073.535516974516,
+      "input_tokens": 3226,
+      "output_tokens": 520,
+      "estimated_cost_usd": "0.0005826",
+      "extracted": {
+        "invoice_number": "PXX-2026-00293",
+        "issue_date": "2026-02-15",
+        "delivery_date": "2026-02-14",
+        "due_date": "2026-03-17",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Pieper",
+          "street": "Zahnallee 7-7",
+          "postal_code": "17603",
+          "city": "Freising",
+          "country_code": "DE",
+          "vat_id": "DE811471045"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE47990404049812263087",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "6",
+            "unit_price": "1.52",
+            "vat_rate": "19",
+            "net_amount": "9.12"
+          },
+          {
+            "description": "Hand pallet truck 2.5 t",
+            "quantity": "12",
+            "unit_price": "280.62",
+            "vat_rate": "19",
+            "net_amount": "3367.44"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "12",
+            "unit_price": "6.52",
+            "vat_rate": "19",
+            "net_amount": "78.24"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "50",
+            "unit_price": "177.78",
+            "vat_rate": "19",
+            "net_amount": "8889.00"
+          }
+        ],
+        "net_total": "12343.80",
+        "vat_total": "2345.32",
+        "gross_total": "14689.12"
+      }
+    },
+    {
+      "document_id": "0010",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 3,
+      "extracted_line_count": 3,
+      "fields": {
+        "gold_values": 38,
+        "correct": 38,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.670903039164841,
+      "latency_ms": 2249.1907849907875,
+      "input_tokens": 3228,
+      "output_tokens": 496,
+      "estimated_cost_usd": "0.0005708",
+      "extracted": {
+        "invoice_number": "FDG-2026-00306",
+        "issue_date": "2026-09-06",
+        "delivery_date": "2026-09-04",
+        "due_date": "2026-09-20",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Fröhlich Dörschner GmbH",
+          "street": "Abbas-Rosenow-Platz 15",
+          "postal_code": "39624",
+          "city": "Scheinfeld",
+          "country_code": "DE",
+          "vat_id": "DE750752911"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE25990404040253207296",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Shelf rack 2000x1000x500",
+            "quantity": "6",
+            "unit_price": "134.21",
+            "vat_rate": "19",
+            "net_amount": "805.26"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "10",
+            "unit_price": "165.88",
+            "vat_rate": "19",
+            "net_amount": "1658.80"
+          },
+          {
+            "description": "Bubble wrap roll 1 m x 50 m",
+            "quantity": "10",
+            "unit_price": "21.47",
+            "vat_rate": "19",
+            "net_amount": "214.70"
+          }
+        ],
+        "net_total": "2678.76",
+        "vat_total": "508.96",
+        "gross_total": "3187.72"
+      }
+    },
+    {
+      "document_id": "0011",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 3,
+      "extracted_line_count": 3,
+      "fields": {
+        "gold_values": 38,
+        "correct": 38,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.7484050262719393,
+      "latency_ms": 3254.275906016119,
+      "input_tokens": 3206,
+      "output_tokens": 862,
+      "estimated_cost_usd": "0.0007516",
+      "extracted": {
+        "invoice_number": "MEA-2026-00315",
+        "issue_date": "2026-01-19",
+        "delivery_date": "2026-01-17",
+        "due_date": "2026-02-02",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Mühle Eberhardt AG",
+          "street": "Naserstraße 2/3",
+          "postal_code": "54728",
+          "city": "Forst",
+          "country_code": "DE",
+          "vat_id": "DE523667121"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE53990404046658142303",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Plastic storage bin 40 l",
+            "quantity": "50",
+            "unit_price": "11.99",
+            "vat_rate": "19",
+            "net_amount": "599.50"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "25",
+            "unit_price": "7.85",
+            "vat_rate": "19",
+            "net_amount": "196.25"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "50",
+            "unit_price": "147.41",
+            "vat_rate": "19",
+            "net_amount": "7370.50"
+          }
+        ],
+        "net_total": "8166.25",
+        "vat_total": "1551.59",
+        "gross_total": "9717.84"
+      }
+    },
+    {
+      "document_id": "0012",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 2,
+      "extracted_line_count": 2,
+      "fields": {
+        "gold_values": 33,
+        "correct": 33,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.287544008344412,
+      "latency_ms": 1644.940173951909,
+      "input_tokens": 3170,
+      "output_tokens": 415,
+      "estimated_cost_usd": "0.0005245",
+      "extracted": {
+        "invoice_number": "KXX-2026-00317",
+        "issue_date": "2026-01-12",
+        "delivery_date": "2026-01-12",
+        "due_date": "2026-02-11",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Klotz",
+          "street": "Katja-Rädel-Ring 94",
+          "postal_code": "25388",
+          "city": "Sigmaringen",
+          "country_code": "DE",
+          "vat_id": "DE756321220"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE81990202022828307593",
+          "bic": "BSPRDED1XXX",
+          "bank_name": "Beispielbank Rhein eG"
+        },
+        "line_items": [
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "3",
+            "unit_price": "16.88",
+            "vat_rate": "19",
+            "net_amount": "50.64"
+          },
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "4",
+            "unit_price": "33.64",
+            "vat_rate": "19",
+            "net_amount": "134.56"
+          }
+        ],
+        "net_total": "185.20",
+        "vat_total": "35.19",
+        "gross_total": "220.39"
+      }
+    },
+    {
+      "document_id": "0013",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 4,
+      "extracted_line_count": 4,
+      "fields": {
+        "gold_values": 43,
+        "correct": 43,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.8724889745935798,
+      "latency_ms": 2088.142280932516,
+      "input_tokens": 3243,
+      "output_tokens": 540,
+      "estimated_cost_usd": "0.0005943",
+      "extracted": {
+        "invoice_number": "FKK-2026-00331",
+        "issue_date": "2026-06-03",
+        "delivery_date": "2026-05-28",
+        "due_date": "2026-06-17",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Flantz Kroker KGaA",
+          "street": "Marianne-Reising-Gasse 99/40",
+          "postal_code": "16613",
+          "city": "Querfurt",
+          "country_code": "DE",
+          "vat_id": "DE626018158"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE69990101010922121676",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "20",
+            "unit_price": "158.65",
+            "vat_rate": "19",
+            "net_amount": "3173.00"
+          },
+          {
+            "description": "Plastic storage bin 40 l",
+            "quantity": "3",
+            "unit_price": "10.24",
+            "vat_rate": "19",
+            "net_amount": "30.72"
+          },
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "6",
+            "unit_price": "4.34",
+            "vat_rate": "19",
+            "net_amount": "26.04"
+          },
+          {
+            "description": "Euro pallet 1200x800",
+            "quantity": "50",
+            "unit_price": "24.58",
+            "vat_rate": "19",
+            "net_amount": "1229.00"
+          }
+        ],
+        "net_total": "4458.76",
+        "vat_total": "847.16",
+        "gross_total": "5305.92"
+      }
+    },
+    {
+      "document_id": "0014",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 1,
+      "extracted_line_count": 1,
+      "fields": {
+        "gold_values": 28,
+        "correct": 28,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.1023420160636306,
+      "latency_ms": 1677.0659909816459,
+      "input_tokens": 3151,
+      "output_tokens": 365,
+      "estimated_cost_usd": "0.0004976",
+      "extracted": {
+        "invoice_number": "BRA-2026-00366",
+        "issue_date": "2026-03-23",
+        "delivery_date": "2026-03-23",
+        "due_date": "2026-04-06",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Bonbach Rosemann AG",
+          "street": "Cilli-Sauer-Straße 3",
+          "postal_code": "82462",
+          "city": "Riesa",
+          "country_code": "DE",
+          "vat_id": "DE266131861"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE55990101019548738649",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Forklift battery service",
+            "quantity": "12",
+            "unit_price": "210.00",
+            "vat_rate": "19",
+            "net_amount": "2520.00"
+          }
+        ],
+        "net_total": "2520.00",
+        "vat_total": "478.80",
+        "gross_total": "2998.80"
+      }
+    },
+    {
+      "document_id": "0015",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 8,
+      "extracted_line_count": 8,
+      "fields": {
+        "gold_values": 63,
+        "correct": 63,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 5.151105928234756,
+      "latency_ms": 4142.629787907936,
+      "input_tokens": 3352,
+      "output_tokens": 1139,
+      "estimated_cost_usd": "0.0009047",
+      "extracted": {
+        "invoice_number": "RSA-2026-00378",
+        "issue_date": "2026-03-18",
+        "delivery_date": "2026-03-15",
+        "due_date": "2026-04-17",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Römer Stoll AG & Co. KGaA",
+          "street": "Pero-Dietz-Weg 19",
+          "postal_code": "78657",
+          "city": "Karlsruhe",
+          "country_code": "DE",
+          "vat_id": "DE199603084"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE16990202025538829718",
+          "bic": "BSPRDED1XXX",
+          "bank_name": "Beispielbank Rhein eG"
+        },
+        "line_items": [
+          {
+            "description": "Plastic storage bin 40 l",
+            "quantity": "2",
+            "unit_price": "20.47",
+            "vat_rate": "19",
+            "net_amount": "40.94"
+          },
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "1",
+            "unit_price": "35.17",
+            "vat_rate": "19",
+            "net_amount": "35.17"
+          },
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "4",
+            "unit_price": "1.70",
+            "vat_rate": "19",
+            "net_amount": "6.80"
+          },
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "1",
+            "unit_price": "10.00",
+            "vat_rate": "19",
+            "net_amount": "10.00"
+          },
+          {
+            "description": "Pallet stretch film 500 mm",
+            "quantity": "20",
+            "unit_price": "21.26",
+            "vat_rate": "19",
+            "net_amount": "425.20"
+          },
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "20",
+            "unit_price": "2.14",
+            "vat_rate": "19",
+            "net_amount": "42.80"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "2",
+            "unit_price": "295.24",
+            "vat_rate": "19",
+            "net_amount": "590.48"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "6",
+            "unit_price": "8.17",
+            "vat_rate": "19",
+            "net_amount": "49.02"
+          }
+        ],
+        "net_total": "1200.41",
+        "vat_total": "228.08",
+        "gross_total": "1428.49"
+      }
+    },
+    {
+      "document_id": "0016",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 8,
+      "extracted_line_count": 8,
+      "fields": {
+        "gold_values": 63,
+        "correct": 63,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 5.548077984713018,
+      "latency_ms": 3841.224850038998,
+      "input_tokens": 3353,
+      "output_tokens": 1033,
+      "estimated_cost_usd": "0.0008518",
+      "extracted": {
+        "invoice_number": "HGS-2026-00407",
+        "issue_date": "2026-09-22",
+        "delivery_date": "2026-09-20",
+        "due_date": "2026-10-22",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Hering Girschner Stiftung & Co. KG",
+          "street": "Christiane-Jacob-Weg 55-27",
+          "postal_code": "86252",
+          "city": "Lüdinghausen",
+          "country_code": "DE",
+          "vat_id": "DE381948213"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE21990202021599435267",
+          "bic": "BSPRDED1XXX",
+          "bank_name": "Beispielbank Rhein eG"
+        },
+        "line_items": [
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "3",
+            "unit_price": "16.53",
+            "vat_rate": "19",
+            "net_amount": "49.59"
+          },
+          {
+            "description": "Hand pallet truck 2.5 t",
+            "quantity": "2",
+            "unit_price": "408.56",
+            "vat_rate": "19",
+            "net_amount": "817.12"
+          },
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "12",
+            "unit_price": "37.94",
+            "vat_rate": "19",
+            "net_amount": "455.28"
+          },
+          {
+            "description": "Shipping labels A6 (1000)",
+            "quantity": "2",
+            "unit_price": "29.85",
+            "vat_rate": "19",
+            "net_amount": "59.70"
+          },
+          {
+            "description": "Euro pallet 1200x800",
+            "quantity": "10",
+            "unit_price": "15.49",
+            "vat_rate": "19",
+            "net_amount": "154.90"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "4",
+            "unit_price": "199.68",
+            "vat_rate": "19",
+            "net_amount": "798.72"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "5",
+            "unit_price": "190.09",
+            "vat_rate": "19",
+            "net_amount": "950.45"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "3",
+            "unit_price": "6.74",
+            "vat_rate": "19",
+            "net_amount": "20.22"
+          }
+        ],
+        "net_total": "3305.98",
+        "vat_total": "628.14",
+        "gross_total": "3934.12"
+      }
+    },
+    {
+      "document_id": "0017",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 4,
+      "extracted_line_count": 4,
+      "fields": {
+        "gold_values": 43,
+        "correct": 43,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.859051037579775,
+      "latency_ms": 2487.223398988135,
+      "input_tokens": 3227,
+      "output_tokens": 524,
+      "estimated_cost_usd": "0.0005847",
+      "extracted": {
+        "invoice_number": "SAX-2026-00416",
+        "issue_date": "2026-09-01",
+        "delivery_date": "2026-08-26",
+        "due_date": "2026-09-15",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Staude AG",
+          "street": "Täschering 29-27",
+          "postal_code": "71049",
+          "city": "Güstrow",
+          "country_code": "DE",
+          "vat_id": "DE919093781"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE73990404047633139480",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "3",
+            "unit_price": "52.35",
+            "vat_rate": "19",
+            "net_amount": "157.05"
+          },
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "4",
+            "unit_price": "1.41",
+            "vat_rate": "19",
+            "net_amount": "5.64"
+          },
+          {
+            "description": "Shelf rack 2000x1000x500",
+            "quantity": "10",
+            "unit_price": "204.47",
+            "vat_rate": "19",
+            "net_amount": "2044.70"
+          },
+          {
+            "description": "Safety gloves (pair)",
+            "quantity": "10",
+            "unit_price": "6.47",
+            "vat_rate": "19",
+            "net_amount": "64.70"
+          }
+        ],
+        "net_total": "2272.09",
+        "vat_total": "431.70",
+        "gross_total": "2703.79"
+      }
+    },
+    {
+      "document_id": "0018",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 2,
+      "extracted_line_count": 2,
+      "fields": {
+        "gold_values": 33,
+        "correct": 33,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 3.429420990869403,
+      "latency_ms": 2856.4542930107564,
+      "input_tokens": 3171,
+      "output_tokens": 417,
+      "estimated_cost_usd": "0.0005256",
+      "extracted": {
+        "invoice_number": "KXX-2026-00439",
+        "issue_date": "2026-06-17",
+        "delivery_date": "2026-06-10",
+        "due_date": "2026-07-01",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Krause",
+          "street": "Theda-Misicher-Ring 891",
+          "postal_code": "34236",
+          "city": "Nordhausen",
+          "country_code": "DE",
+          "vat_id": "DE897543239"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE90990101016762098351",
+          "bic": "MUSNDEH1XXX",
+          "bank_name": "Musterbank Nord AG"
+        },
+        "line_items": [
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "1",
+            "unit_price": "38.84",
+            "vat_rate": "19",
+            "net_amount": "38.84"
+          },
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "20",
+            "unit_price": "4.34",
+            "vat_rate": "19",
+            "net_amount": "86.80"
+          }
+        ],
+        "net_total": "125.64",
+        "vat_total": "23.87",
+        "gross_total": "149.51"
+      }
+    },
+    {
+      "document_id": "0019",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 5,
+      "extracted_line_count": 5,
+      "fields": {
+        "gold_values": 48,
+        "correct": 48,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 5.379520007409155,
+      "latency_ms": 4713.875393033959,
+      "input_tokens": 3267,
+      "output_tokens": 997,
+      "estimated_cost_usd": "0.0008252",
+      "extracted": {
+        "invoice_number": "GGC-2026-00464",
+        "issue_date": "2026-06-23",
+        "delivery_date": "2026-06-17",
+        "due_date": "2026-07-07",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Geisel GmbH & Co. KG",
+          "street": "Etzlerallee 9-5",
+          "postal_code": "56321",
+          "city": "Duderstadt",
+          "country_code": "DE",
+          "vat_id": "DE975749117"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE08990404041469118510",
+          "bic": "BSPEDEB1XXX",
+          "bank_name": "Beispielbank Elbe eG"
+        },
+        "line_items": [
+          {
+            "description": "Thermal printer ribbon",
+            "quantity": "2",
+            "unit_price": "13.43",
+            "vat_rate": "19",
+            "net_amount": "26.86"
+          },
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "5",
+            "unit_price": "1.10",
+            "vat_rate": "19",
+            "net_amount": "5.50"
+          },
+          {
+            "description": "Forklift battery service",
+            "quantity": "3",
+            "unit_price": "238.61",
+            "vat_rate": "19",
+            "net_amount": "715.83"
+          },
+          {
+            "description": "Hand pallet truck 2.5 t",
+            "quantity": "3",
+            "unit_price": "418.36",
+            "vat_rate": "19",
+            "net_amount": "1255.08"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "50",
+            "unit_price": "132.37",
+            "vat_rate": "19",
+            "net_amount": "6618.50"
+          }
+        ],
+        "net_total": "8621.77",
+        "vat_total": "1638.14",
+        "gross_total": "10259.91"
+      }
+    },
+    {
+      "document_id": "0020",
+      "failure": null,
+      "exact_match": true,
+      "gold_line_count": 8,
+      "extracted_line_count": 8,
+      "fields": {
+        "gold_values": 63,
+        "correct": 63,
+        "wrong": 0,
+        "missing": 0,
+        "hallucinated": 0,
+        "absent_in_gold": 0,
+        "accuracy": 1.0,
+        "completeness": 1.0
+      },
+      "errors": [],
+      "invalid_values": [],
+      "read_ms": 7.830134010873735,
+      "latency_ms": 2774.279295001179,
+      "input_tokens": 3352,
+      "output_tokens": 754,
+      "estimated_cost_usd": "0.0007122",
+      "extracted": {
+        "invoice_number": "SGX-2026-00499",
+        "issue_date": "2026-09-25",
+        "delivery_date": "2026-09-21",
+        "due_date": "2026-10-09",
+        "currency": "EUR",
+        "supplier": {
+          "name": "Sorgatz GbR",
+          "street": "Schachtplatz 5/1",
+          "postal_code": "68599",
+          "city": "Cuxhaven",
+          "country_code": "DE",
+          "vat_id": "DE860189559"
+        },
+        "customer": {
+          "name": "Nordvale Distribution GmbH",
+          "street": "Speicherweg 14",
+          "postal_code": "28197",
+          "city": "Bremen",
+          "country_code": "DE",
+          "vat_id": "DE318402567"
+        },
+        "bank": {
+          "iban": "DE27990303036847766477",
+          "bic": "MUSSDEM1XXX",
+          "bank_name": "Musterbank Süd AG"
+        },
+        "line_items": [
+          {
+            "description": "Strapping band PP 12 mm",
+            "quantity": "5",
+            "unit_price": "25.68",
+            "vat_rate": "19",
+            "net_amount": "128.40"
+          },
+          {
+            "description": "Packing tape 50 mm x 66 m",
+            "quantity": "50",
+            "unit_price": "2.45",
+            "vat_rate": "19",
+            "net_amount": "122.50"
+          },
+          {
+            "description": "Corrugated box 600x400x400",
+            "quantity": "5",
+            "unit_price": "1.21",
+            "vat_rate": "19",
+            "net_amount": "6.05"
+          },
+          {
+            "description": "Euro pallet 1200x800",
+            "quantity": "25",
+            "unit_price": "18.55",
+            "vat_rate": "19",
+            "net_amount": "463.75"
+          },
+          {
+            "description": "Pallet stretch film 500 mm",
+            "quantity": "2",
+            "unit_price": "17.41",
+            "vat_rate": "19",
+            "net_amount": "34.82"
+          },
+          {
+            "description": "Barcode label roll 100x50",
+            "quantity": "2",
+            "unit_price": "10.64",
+            "vat_rate": "19",
+            "net_amount": "21.28"
+          },
+          {
+            "description": "Shelf rack 2000x1000x500",
+            "quantity": "1",
+            "unit_price": "175.56",
+            "vat_rate": "19",
+            "net_amount": "175.56"
+          },
+          {
+            "description": "Hand-held barcode scanner",
+            "quantity": "20",
+            "unit_price": "158.44",
+            "vat_rate": "19",
+            "net_amount": "3168.80"
+          }
+        ],
+        "net_total": "4121.16",
+        "vat_total": "783.02",
+        "gross_total": "4904.18"
+      }
+    }
+  ]
+}

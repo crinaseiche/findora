@@ -153,6 +153,9 @@ def test_fake_run_writes_a_report(
     assert metadata["split"] == "smoke"
     assert metadata["layouts"] == "standard-v1"
     assert metadata["partial"] is False
+    # The defaults of ADR-0002.
+    assert (metadata["max_docs"], metadata["max_calls"]) == (5, 5)
+    assert metadata["max_cost_usd"] == "0.50"
     assert {"git_sha", "git_dirty", "reader", "prompt_version"} <= metadata.keys()
     assert totals["documents"] == 5
     assert totals["exact_match_documents"] == 0
@@ -166,6 +169,25 @@ def test_fake_run_writes_a_report(
     assert "hardly tests hallucination" in markdown
     assert "Costs are **estimated**" in markdown
     assert "pre-flight estimate $0.0000" in capsys.readouterr().out
+
+
+def test_the_estimate_is_printed_before_the_first_call(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    printed_before_call: list[str] = []
+    fake = run.fake_extract
+
+    def recording(document: EvalDocument, text: str) -> InvoiceExtraction:
+        printed_before_call.append(capsys.readouterr().out)
+        return fake(document, text)
+
+    monkeypatch.setattr(run, "fake_extract", recording)
+    args = ["--fake", "--dataset", str(DATASET_DIR), "--out", str(tmp_path)]
+    assert run.main(args) == 0
+    assert "pre-flight estimate" in printed_before_call[0]
+    assert "cap $0.50" in printed_before_call[0]
 
 
 def test_a_real_run_needs_the_opt_in(

@@ -1,6 +1,6 @@
 # T10: Evaluation harness v0 and baseline (budget limits, pre-flight estimate)
 
-- **Status:** in progress (AC6, the paid baseline run, is pending)
+- **Status:** in progress (final QA verdict and CI pending)
 - **Batch:** 2
 - **Related ADRs:** [0002](../adr/0002-llm-provider-and-cost-policy.md)
 - **Product requirements:** [R13, R14, R15](../PRODUCT_VISION.md)
@@ -145,4 +145,50 @@ Validation effectiveness and graph-level evaluation (T17). Model comparison (T27
 - `max_calls` counts extractions. Transport retries inside the SDK (at most 2) are not visible to the runner, so they are not counted or metered.
 - Latency includes those retries.
 
+## Baseline analysis (2026-12-29)
+
+Report: [`evals/results/20261229T161729Z_claude-haiku-5-5.md`](../../evals/results/20261229T161729Z_claude-haiku-5-5.md). Run by the owner at `02a55d9`, with a clean work tree.
+
+| Metric | Result |
+|---|---|
+| Documents | 20 of 20, none failed, 20 exact matches |
+| Field accuracy and completeness | 850/850 values |
+| Hallucinated values | 0, but with 0 fields empty in the gold: **not measured** |
+| LLM latency | p50 2,815 ms, max 4,714 ms (PDF reading: about 4 ms) |
+| Tokens | 64,662 in, 13,123 out |
+| Estimated cost | $0.01303 for the run, $0.65 per 1,000 pages |
+| Total for T09 and T10 | $0.01373 estimated, of the $0.50 budget |
+
+**Is the result genuine?** Checked offline, without new calls:
+- **No gold data reaches the model.** The 20 API requests were rebuilt with the real client and an in-memory transport. Each holds the PDF text and a system prompt and schema that are identical for all documents. A test checks that a real run passes only the PDF text to the extractor.
+- **The score is right.** An independent comparison of the saved extractions, without any normalisation, also gives 850/850. The cost recomputed from the tokens matches.
+- **The evaluator detects errors.** Each of the 28 fields was corrupted alone as wrong, missing and hallucinated (84 cases). The starting point is a simulated perfect answer for invoice 0001, in the format of the LLM schema; its first line item stands for all lines. Every case gives exactly one error, of the right kind. Invented and dropped lines are detected too (`tests/evals/test_evaluator_sensitivity.py`).
+- **One small contamination:** the schema's example amount, `1404.84`, is also a gold value (invoice 0004, `line_items[3].net_amount`). The examples `EUR`, `DE` and `19` match values that never vary in the dataset. The effect on the score is at most 1 varied value. Changing the example needs a new prompt version and so a new paid run; do it with the next prompt change.
+
+The request rebuild and the regex parser below were one-off checks. Their scripts are not in the repository.
+
+**What the result does not show:**
+- **The dataset is too easy.** A throwaway regex parser written for this layout also scores 850/850. The baseline does not show that an LLM is needed, or how it copes with an unseen layout.
+- **238 of the 850 values (28%) never vary:** the customer block, currency, supplier country and VAT rate.
+- **The baseline is saturated.** It can reveal a regression, but not an improvement.
+- **The sample is small.** With 0 failures in 20 documents, the 95% upper bound for the document error rate is still about 14%, and that holds only for this layout.
+- **One run per document.** Run-to-run variation was not measured.
+
+**Recommendation: add a small split with absent fields** (proposed, not approved or implemented).
+- **Why:** an invented delivery date or VAT ID would pass the required-field check in T11 unnoticed. The only case today is seeded invoice 0025, with one absent field.
+- **What:** about 10 invoices with 3 absent fields each, so about 30 opportunities. With 0 hallucinations in 30, the 95% upper bound is about 10%.
+- **Fields:** delivery date, due date, BIC, bank name, supplier VAT ID and customer VAT ID. Include tempting cases, such as an absent delivery date next to an invoice date, or "payment within 14 days" instead of a due date.
+- **How:** a separate dataset version, so v1 stays byte-identical. The generator already leaves out fields that are `None`; the payment-terms text needs a small layout change.
+- **Cost:** about $0.01 per run.
+- **When:** before or together with T11. New layouts (T22) remain the next priority for accuracy.
+
 ## Completion report
+- **Status:** in progress (final QA verdict and CI pending)
+- **Changed files:** `src/findora/evals/`, `tests/evals/`, `evals/results/` (the baseline), `src/findora/invoice_extraction/pricing.py` (price check date), ADR-0002, README.md, CLAUDE.md, ROADMAP.md, this spec
+- **Key code path:** `run.main` → `load_dataset` → `read_pdf` and `estimate_call_cost` → `preflight` → `run_evaluation` → `score_document` → `build_report` → `write_report`
+- **Decisions:** see *Implementation notes*
+- **Quality gates:** ruff check ✔ · ruff format ✔ · pytest 703 passed, 7 skipped (database tests; CI runs them), 1 deselected (live)
+- **Code review:** harness: APPROVE; 5 minor findings and 2 nits, all fixed.
+- **Second review (tests and analysis added after the baseline):** APPROVE; 4 minor findings and 1 nit, all about documentation. All are fixed: the simulated answer is described as such, the one-off checks are labelled, the README matches the status of T09, the recommendation is consistent, and this verdict is recorded.
+- **QA, first round:** no defect found. Two claims had no test: that the estimate is printed before the first call, and the default caps. Both now have one.
+- **Commits:** `02a55d9` (harness) and the commit that adds this report
